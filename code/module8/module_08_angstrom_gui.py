@@ -36,7 +36,7 @@ RUN_STATES = ('IDLE', 'RUN', 'DONE', 'STOPPED', 'SHUTDOWN', 'SENSOR_FAULT', 'ROD
 MODES = ('OPEN', 'P', 'PI', 'PWM')  # PWM: lab-09 Stage 2 raw sinusoidal PWM, no feedback
 # Same limits as the sketch; the Arduino checks them again.
 MIN_PERIOD_S, MAX_SETPOINT_C, MIN_SETPOINT_C, MAX_STEPS = 100.0, 56.0, 10.0, 8
-HEARTBEAT_S = 0.5
+HEARTBEAT_S = 0.25  # Nov 30: was 0.5; a 400 s run timed out with no record gap
 COMMAND_SPACING_S = 0.15  # Keeps bursts inside the Arduino's 64-byte serial buffer.
 MISSING_GAP_S = 2.0       # A record normally arrives every ~0.7 s.
 
@@ -132,6 +132,7 @@ class AngstromGUI(QtWidgets.QMainWindow):
         except (ValueError, OSError, serial.SerialException) as error:
             self.status.setText(str(error))
         self.heartbeat_on = True
+        self.heartbeat_notes = []  # Filled by the heartbeat thread, written by the GUI thread.
         threading.Thread(target=self.heartbeat, daemon=True).start()
         self.timer = QtCore.QTimer(self)
         self.timer.timeout.connect(self.update_loop)
@@ -254,11 +255,16 @@ class AngstromGUI(QtWidgets.QMainWindow):
     def heartbeat(self):
         # A separate thread, so a brief pause of the window (e.g. macOS App Nap) does not
         # starve the Arduino's 2 s command timeout. If this program dies, the TEC still stops.
+        last_ok = time.monotonic()
         while self.heartbeat_on:
             try:
                 self.write('PING')
-            except (OSError, serial.SerialException):
-                pass
+                gap = time.monotonic() - last_ok
+                if gap > 1.0:
+                    self.heartbeat_notes.append(f'GUI heartbeat late: {gap:.2f} s since last PING')
+                last_ok = time.monotonic()
+            except (OSError, serial.SerialException) as error:
+                self.heartbeat_notes.append(f'GUI heartbeat write failed: {error!r}')
             time.sleep(HEARTBEAT_S)
 
     def start_run(self):
@@ -362,6 +368,8 @@ class AngstromGUI(QtWidgets.QMainWindow):
 
     # ---------- serial ----------
     def update_loop(self):
+        while self.heartbeat_notes:
+            self.note_event(self.heartbeat_notes.pop(0))
         now = time.monotonic()
         if not self.ser or not self.ser.is_open:
             return
