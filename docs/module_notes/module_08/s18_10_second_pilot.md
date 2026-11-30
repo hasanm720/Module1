@@ -21,7 +21,7 @@
 - Also at launch the previous S18.9 GUI window still held the port; it was closed within seconds, and the attempt-1 record has no gaps.
 - **Attempt 2:** [angstrom_raw_s18_10_pilot_200_run2_20261130_122014.csv](../../../data/module_08/angstrom_raw_s18_10_pilot_200_run2_20261130_122014.csv), same settings, started 12:20:19 under `caffeinate`. **Also ended by the heartbeat timeout after ≈ 1 min:** the Mac was in maintenance sleep on battery (lid closed or screen locked), which `caffeinate` cannot block. Not usable.
 - **Requirement for the next attempt:** Mac on the charger, lid open and awake for the whole run.
-- **Attempt 3 (used):** [angstrom_raw_s18_10_pilot_200_run3_20261130_124304.csv](../../../data/module_08/angstrom_raw_s18_10_pilot_200_run3_20261130_124304.csv). Same settings, on mains power under `caffeinate`, started 12:43:09 from near room temperature (23.5 °C), stopped by the operator at 13:23:16 (40.1 min, 12 complete cycles). Peak values stayed far below the limits (see Fig. 2: TEC ≤ 56 °C, T1 ≤ 45 °C); no PWM saturation in the retained cycles.
+- **Attempt 3 (used):** [angstrom_raw_s18_10_pilot_200_run3_20261130_124304.csv](../../../data/module_08/angstrom_raw_s18_10_pilot_200_run3_20261130_124304.csv). Same settings, on mains power under `caffeinate`, started 12:43:09 from near room temperature (23.5 °C), stopped by the operator at 13:23:16 (40.1 min, 12 complete cycles). Peak TEC 55.9 °C (< 60), peak rod base T1 45.0 °C (< 56); no PWM saturation in the retained cycles.
 
 ## Settling and fit (attempt 3)
 
