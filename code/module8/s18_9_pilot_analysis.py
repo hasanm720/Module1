@@ -56,6 +56,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('csv', type=Path)
     parser.add_argument('--cycles', help='Override the retained cycles, e.g. 3-7 (1-based), when the operator chooses the interval')
+    parser.add_argument('--tol-from', type=Path, help='Take the tolerances from this (pilot) run instead, e.g. the S18.9 CSV (production plan)')
     parser.add_argument('--name', default='s18_9_pilot', help='figure name prefix and title, e.g. s18_10_pilot')
     args = parser.parse_args()
 
@@ -70,10 +71,19 @@ def main():
     n = len(cycles)
     print(f'{args.csv.name}: {t[-1]/60:.1f} min of RUN, {n} complete {period:g} s cycles')
 
-    # Tolerances from the measured scatter over the second half of the run.
-    cal = cycles[n//2:]
+    # Tolerances from the measured scatter over the second half of the run (or of the --tol-from run).
+    cal_cycles, cal_name = cycles, args.csv.name
+    if args.tol_from:
+        rr = [r for r in csv.DictReader(open(args.tol_from)) if r['run_state'] == 'RUN']
+        tt = np.array([float(r['time_ms'])/1000 for r in rr]); tt -= tt[0]
+        cal_cycles = st.cycle_fits(tt, {c: np.array([float(r[c]) for r in rr]) for c in ALL}, 0.0,
+                                   float(rr[0]['period_s']), ALL)
+        cal_name = args.tol_from.name
+    nc = len(cal_cycles)
+    cal = cal_cycles[nc//2:]
     tol = {}
-    print(f'\nCalibration window: cycles {n//2 + 1}–{n} ({len(cal) - 1} comparisons). Tolerance = max({K:g} x robust sd, fixed limit)')
+    print(f'\nCalibration window: {cal_name}, cycles {nc//2 + 1}–{nc} ({len(cal) - 1} comparisons). '
+          f'Tolerance = max({K:g} x robust sd, fixed limit)')
     print('| Channel | median B (°C) | sd Δmean (°C) | sd ΔB/B | sd Δφ (rad) | tol mean (°C) | tol ΔB/B | tol Δφ (rad) |')
     print('|---|---|---|---|---|---|---|---|')
     medB = {c: float(np.median([x['B'][c] for x in cal])) for c in ALL}
