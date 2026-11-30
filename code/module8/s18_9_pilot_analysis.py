@@ -55,8 +55,10 @@ def robust_sd(x):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('csv', type=Path)
+    parser.add_argument('--name', default='s18_9_pilot', help='figure name prefix and title, e.g. s18_10_pilot')
     args = parser.parse_args()
 
+    STEP = args.name.split('_pilot')[0].upper().replace('_', '.')
     rows = [r for r in csv.DictReader(open(args.csv)) if r['run_state'] == 'RUN']
     t_abs = np.array([float(r['time_ms'])/1000 for r in rows])
     t = t_abs - t_abs[0]
@@ -175,10 +177,10 @@ def main():
     ax.set_xlabel('x from T1 (mm)'); ax.set_ylabel('unwrapped phase lag behind TEC (rad)')
     ax.set_title('Unwrapped phase vs position', fontsize=10); ax.grid(alpha=.3); ax.legend(fontsize=8)
     for xi, li, c in zip(xs, lags, rod): ax.annotate(TAG[c], (xi, li), textcoords='offset points', xytext=(6, -10), fontsize=8)
-    fig2.suptitle(f'S18.9 pilot, 100 s: common time fit of retained cycles {kept[0] + 1}–{kept[-1] + 1} '
+    fig2.suptitle(f'{STEP} pilot, {period:g} s: common time fit of retained cycles {kept[0] + 1}–{kept[-1] + 1} '
                   f'(t = {first["start"]:.0f}–{last["end"]:.0f} s)', fontsize=12)
     fig2.tight_layout()
-    out2 = REPO/'docs/figures/module_08/s18_9_pilot_100s_fits.png'
+    out2 = REPO/f'docs/figures/module_08/{args.name}_{period:g}s_fits.png'
     fig2.savefig(out2, dpi=130)
     print(f'Figure: {out2}')
 
@@ -190,7 +192,7 @@ def main():
         ax.plot(t/60, temps[c], color=COLORS[c], lw=1, label=TAG[c])
     ax.axvspan(first['start']/60, last['end']/60, color='#ffd54f', alpha=.3, lw=0, label='retained 5 cycles')
     ax.set_xlabel('time since start (min)'); ax.set_ylabel('°C'); ax.grid(alpha=.3); ax.legend(ncol=7, fontsize=8)
-    ax.set_title(f'S18.9 pilot, 100 s, PI Kp 25 Ki 0.5, 40 ± 16 °C: settled after cycle {settled_at}, '
+    ax.set_title(f'{STEP} pilot, {period:g} s, PI Kp 25 Ki 0.5, 40 ± 16 °C: settled after cycle {settled_at}, '
                  f'retained cycles {kept[0] + 1}–{kept[-1] + 1}')
     ax = fig.add_subplot(gs[1, :])
     ax.plot([i + 1 for i, _, _ in every], [wst['ratio'] for _, _, wst in every], 'o-', color='k', ms=3)
@@ -211,7 +213,7 @@ def main():
         ax.set_xlabel('time since start (min)'); ax.set_ylabel('residual (°C)')
         ax.set_title('Residuals of the retained-interval fit (drift check)', fontsize=10)
     fig.tight_layout()
-    out = REPO/'docs/figures/module_08/s18_9_pilot_100s.png'
+    out = REPO/f'docs/figures/module_08/{args.name}_{period:g}s.png'
     fig.savefig(out, dpi=130)
     print(f'Figure: {out}')
 
