@@ -55,10 +55,11 @@ def robust_sd(x):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('csv', type=Path)
+    parser.add_argument('--cycles', help='Override the retained cycles, e.g. 3-7 (1-based), when the operator chooses the interval')
     parser.add_argument('--name', default='s18_9_pilot', help='figure name prefix and title, e.g. s18_10_pilot')
     args = parser.parse_args()
 
-    STEP = args.name.split('_pilot')[0].upper().replace('_', '.')
+    STEP = 'Stage 5 production' if args.name.startswith('stage5') else args.name.split('_pilot')[0].upper().replace('_', '.') + ' pilot'
     rows = [r for r in csv.DictReader(open(args.csv)) if r['run_state'] == 'RUN']
     t_abs = np.array([float(r['time_ms'])/1000 for r in rows])
     t = t_abs - t_abs[0]
@@ -94,7 +95,14 @@ def main():
         if all(p for _, p, _ in every[j:j + 6]):
             later = (every[j + 1][0], every[j + 5][0])   # retained cycle indices (0-based)
             break
-    if settled_at is None or len(kept) < st.RETAIN_CYCLES:
+    if args.cycles:
+        a, b = (int(x) for x in args.cycles.split('-'))
+        print(f'Settling test result: settled_at {settled_at}, retained {len(kept)}. '
+              f'OPERATOR OVERRIDE: fitting cycles {a}–{b}.')
+        bad = [i + 1 for i, p, _ in every if a <= i + 1 <= b and not p]
+        print(f'  Cycles in the override interval that FAIL the cycle-to-cycle test: {bad or "none"}')
+        kept = list(range(a - 1, b)); settled_at = a - 1
+    elif settled_at is None or len(kept) < st.RETAIN_CYCLES:
         print(f'NOT SETTLED with 5 retained cycles (settled_at {settled_at}, retained {len(kept)}).')
         return
     first, last = cycles[kept[0]], cycles[kept[-1]]
@@ -177,7 +185,7 @@ def main():
     ax.set_xlabel('x from T1 (mm)'); ax.set_ylabel('unwrapped phase lag behind TEC (rad)')
     ax.set_title('Unwrapped phase vs position', fontsize=10); ax.grid(alpha=.3); ax.legend(fontsize=8)
     for xi, li, c in zip(xs, lags, rod): ax.annotate(TAG[c], (xi, li), textcoords='offset points', xytext=(6, -10), fontsize=8)
-    fig2.suptitle(f'{STEP} pilot, {period:g} s: common time fit of retained cycles {kept[0] + 1}–{kept[-1] + 1} '
+    fig2.suptitle(f'{STEP}, {period:g} s: common time fit of retained cycles {kept[0] + 1}–{kept[-1] + 1} '
                   f'(t = {first["start"]:.0f}–{last["end"]:.0f} s)', fontsize=12)
     fig2.tight_layout()
     out2 = REPO/f'docs/figures/module_08/{args.name}_{period:g}s_fits.png'
@@ -192,8 +200,8 @@ def main():
         ax.plot(t/60, temps[c], color=COLORS[c], lw=1, label=TAG[c])
     ax.axvspan(first['start']/60, last['end']/60, color='#ffd54f', alpha=.3, lw=0, label='retained 5 cycles')
     ax.set_xlabel('time since start (min)'); ax.set_ylabel('°C'); ax.grid(alpha=.3); ax.legend(ncol=7, fontsize=8)
-    ax.set_title(f'{STEP} pilot, {period:g} s, PI Kp 25 Ki 0.5, 40 ± 16 °C: settled after cycle {settled_at}, '
-                 f'retained cycles {kept[0] + 1}–{kept[-1] + 1}')
+    ax.set_title(f'{STEP}, {period:g} s, PI Kp 25 Ki 0.5, 40 ± 16 °C: settled after cycle {settled_at}, '
+                 f'retained cycles {kept[0] + 1}–{kept[-1] + 1}' + (' (operator-chosen)' if args.cycles else ''))
     ax = fig.add_subplot(gs[1, :])
     ax.plot([i + 1 for i, _, _ in every], [wst['ratio'] for _, _, wst in every], 'o-', color='k', ms=3)
     ax.axhline(1, color='#b00020', ls='--', lw=1, label='tolerance')
