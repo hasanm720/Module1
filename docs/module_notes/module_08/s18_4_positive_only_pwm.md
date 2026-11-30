@@ -40,17 +40,27 @@ One-lump model, room = start = 22 °C, χh = 0.5311, χc = 0.1878 (Module 4), τ
 
 | 100 s drive | u_a (PWM) | u_b (PWM) | Fundamental amplitude (°C) | Residual amplitude (°C) |
 |---|---|---|---|---|
-| Zero-centered | 0 | 50 | 3.07 | 0.31 |
-| Positive-only | 34 | 30 | 2.72 | 0.01 |
+| Zero-centered | 0 | 50 | 3.074 | 0.313 |
+| Positive-only | 34 | 30 | 2.725 | 0.000 |
 
-**Fig. 2** — settled simulated PWM, temperature and residual:
+Values from the browser simulator (Nov 30): CSVs [zero](../../../data/module_08/s18_4_simulator/s18_4_sim_zero_ua0_ub50_100s.csv), [positive](../../../data/module_08/s18_4_simulator/s18_4_sim_positive_ua34_ub30_100s.csv). Our Python reproduction agrees (3.07 / 0.31, 2.72 / 0.01).
+
+**Fig. 2a** — browser simulator, zero-centered, one settled cycle:
+
+![zero](../../../data/module_08/s18_4_simulator/s18_4_sim_zero_ua0_ub50_settled.png)
+
+**Fig. 2b** — browser simulator, positive-only, one settled cycle:
+
+![positive](../../../data/module_08/s18_4_simulator/s18_4_sim_positive_ua34_ub30_settled.png)
+
+**Fig. 2c** — our reproduction, settled PWM, temperature and residual:
 
 ![S18.4 simulation](../../figures/module_08/s18_4_simulation.png)
 
 ## Compare experiment and simulation
 
-- **More sinusoidal? Yes.** Measured residual 0.54 → 0.07 °C (13 % → 2 % of the fundamental); model 0.31 → 0.01 °C (10 % → 0.3 %). Heating only means one χh all cycle, so the 2ω distortion disappears.
-- **Remaining distortion:** measured 0.07 °C vs model 0.01 °C. The model omits the rod, χh's nonlinearity (local slopes 0.49–0.56) and sensor noise; the run was still drifting +0.08 °C/min.
+- **More sinusoidal? Yes.** Measured residual 0.54 → 0.07 °C (13 % → 2 % of the fundamental); model 0.313 → 0.000 °C (10 % → 0 %). Heating only means one χh all cycle, so the 2ω distortion disappears.
+- **Remaining distortion:** measured 0.07 °C vs model 0.000 °C. The model omits the rod, χh's nonlinearity (local slopes 0.49–0.56) and sensor noise; the run was still drifting +0.08 °C/min.
 - Per PWM count, heating only gives a larger swing (0.118 vs 0.085 °C/count) because χh > χc.
 
 Code: [s18_4_analysis.py](../../../code/module8/s18_4_analysis.py)
