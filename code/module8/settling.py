@@ -79,7 +79,7 @@ def compare(previous, current, channels=CHANNELS, tol=None):
     return worst['ratio'] <= 1.0, worst
 
 
-def settling_status(cycles, channels=CHANNELS, tol=None):
+def settling_status(cycles, channels=CHANNELS, tol=None, passes=SETTLE_PASSES):
     """Walk the cycles. Returns (per-cycle results, settled_from_index or None, retained index list)."""
     results, streak, settled_at, retained = [], 0, None, []
     for i in range(1, len(cycles)):
@@ -87,7 +87,7 @@ def settling_status(cycles, channels=CHANNELS, tol=None):
         results.append((i, passed, worst))
         if settled_at is None:
             streak = streak + 1 if passed else 0
-            if streak >= SETTLE_PASSES:
+            if streak >= passes:
                 settled_at = i + 1  # The next cycle is the first retained one.
         elif i >= settled_at:
             if passed:

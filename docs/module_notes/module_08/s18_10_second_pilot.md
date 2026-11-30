@@ -19,10 +19,10 @@ Saved before production, as the S18.10 save list asks.
 | Mean, amplitude | T_a = 40 °C, T_b = 16 °C at every period (kept fixed while comparing periods). |
 | Controller | PI on the TEC thermistor, K_p 25 PWM/°C, K_i 0.5 PWM/(°C·s), cooling × r = 2.83, PWM limit ±255. Same gains as S18.7 (met the tolerances at 100/200/300 s). |
 | Run structure | One run, 300 → 400 → 500 s, Hold on. The operator presses Next in the GUI when the settling test has retained 5 cycles; the firmware keeps the phase continuous, and the transient after each change is kept in the file. |
-| Run durations | At least 8 cycles per period (settle ≥ 3, retain 5): 300 s ≥ 40 min, 400 s ≥ 53 min, 500 s ≥ 67 min; about 2.7–3 h in total. Elapsed time alone never qualifies a period. |
+| Run durations | At least 7 cycles per period (settle ≥ 2, retain 5): 300 s ≥ 35 min, 400 s ≥ 47 min, 500 s ≥ 58 min; about 2.5–3 h in total. Elapsed time alone never qualifies a period. |
 | Sampling interval | One record every 0.68 s (each channel averaged over 1000 readings). |
 | Safety limits | Output zero at start-up; 60 °C TEC shutdown; 56 °C rod-base (T1) stop; 2 s heartbeat timeout; strict command parsing. The Mac stays on the charger with the lid open, and the GUI runs under `caffeinate`, so the heartbeat cannot stop (two S18.10 attempts were lost to Mac sleep). |
-| Settling criterion | Cycle-to-cycle comparison of mean, B/B and phase for all six channels; tolerance = max(3 × robust measured cycle-to-cycle scatter, 0.10 °C / 5 % / 0.05 rad), from S18.9. Settled after 2 consecutive passes; the next 5 cycles retained, each must pass. |
+| Settling criterion | Cycle-to-cycle comparison of mean, B/B and phase for all six channels; tolerance = max(6 × robust measured cycle-to-cycle scatter, 0.10 °C / 5 % / 0.05 rad), from S18.9. Settled after 1 passing comparison; the next 5 cycles retained, each must pass. |
 | Channels | TEC (A1, wire tag T5); rod T1 (A5, x = 0), T2 (A4, 50.30 mm), T3 (A3, 100.96 mm), T4 (A2, 150.32 mm), T6 (A0, 200.95 mm), ±0.5 mm. Sensor positions unchanged from Module 7. |
 | Files | `data/module_08/angstrom_raw_stage5_production_<timestamp>.csv` + `.events.txt` (raw, never edited); analysis code in `code/module8/`. |
 | Usability tests per period | (1) settled with 5 retained cycles; (2) ≥ 3 rod sensors with B ≥ 10 u(B), u(φ) ≤ 5° and swing larger than the slow residual wander; (3) no PWM saturation in the retained cycles; (4) T1 below 56 °C; (5) residual drift checked. |

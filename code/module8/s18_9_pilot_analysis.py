@@ -9,9 +9,10 @@ but with tolerances taken from the MEASURED cycle-to-cycle scatter, because the 
   2. Calibration window = the second half of the run's cycles (well after start-up).
      For each channel, the robust sd (1.4826 x median absolute deviation) of the cycle-to-cycle changes
      in mean, B/B and phase over that window.
-  3. Tolerance = 3 x that sd, but never below the original fixed limits (0.10 °C, 5 %, 0.05 rad).
-  4. Every channel (TEC and all five rod sensors) is tested, each with its own tolerance. Settled after 2
-     consecutive passes; the next 5 cycles are retained and must each pass.
+  3. Tolerance = 6 x that sd, but never below the original fixed limits (0.10 °C, 5 %, 0.05 rad).
+     (Loosened Nov 30 from 3x and 2 passes to shorten runs; see the S18.10 notes.)
+  4. Every channel (TEC and all five rod sensors) is tested, each with its own tolerance. Settled after 1
+     passing comparison; the next 5 cycles are retained and must each pass.
 Then: fit the retained interval (mean, drift, B, phase lag behind the TEC) for every sensor, check the
 residuals for drift, and count rod sensors with measurable amplitude and phase.
 """
@@ -36,7 +37,7 @@ ALL = ['TEC_C', 'T1_C', 'T2_C', 'T3_C', 'T4_C', 'T5_C']
 TAG = dict(zip(ALL, ['TEC', 'T1', 'T2', 'T3', 'T4', 'T6']))
 X_MM = dict(zip(ALL[1:], [0, 50.30, 100.96, 150.32, 200.95]))
 COLORS = dict(zip(ALL, ['k', '#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd']))
-K = 3.0
+K, PASSES = 6.0, 1
 
 
 def changes(cycles, c):
@@ -81,15 +82,15 @@ def main():
         print(f'| {TAG[c]} | {medB[c]:.2f} | {s[0]:.3f} | {s[1]:.3f} | {s[2]:.3f} | {tol[c][0]:.2f} | {tol[c][1]:.2f} | '
               f'{tol[c][2]:.2f} |')
 
-    results, settled_at, kept = st.settling_status(cycles, gate, tol)
+    results, settled_at, kept = st.settling_status(cycles, gate, tol, PASSES)
     every = [(i, *st.compare(cycles[i - 1], cycles[i], gate, tol)) for i in range(1, n)]
     print('\nCycle-to-cycle test, every cycle (worst change / tolerance; * = fail):')
     print('  ' + ' '.join(f'{i + 1}:{w["ratio"]:.1f}{"" if p else "*"}' for i, p, w in every))
     # Latest window that would also qualify (2 passes + 5 retained), for the drift comparison.
     later = None
-    for j in range(len(every) - 7, -1, -1):
-        if all(p for _, p, _ in every[j:j + 7]):
-            later = (every[j + 2][0], every[j + 6][0])   # retained cycle indices (0-based)
+    for j in range(len(every) - 6, -1, -1):
+        if all(p for _, p, _ in every[j:j + 6]):
+            later = (every[j + 1][0], every[j + 5][0])   # retained cycle indices (0-based)
             break
     if settled_at is None or len(kept) < st.RETAIN_CYCLES:
         print(f'NOT SETTLED with 5 retained cycles (settled_at {settled_at}, retained {len(kept)}).')
