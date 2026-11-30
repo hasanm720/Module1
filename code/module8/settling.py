@@ -59,8 +59,10 @@ def tolerances(previous, current, c):
     return max(MEAN_TOL_C, k*u_mean), max(AMP_TOL, k*u_b/b), max(PHASE_TOL_RAD, k*u_b/b)
 
 
-def compare(previous, current, channels=CHANNELS):
+def compare(previous, current, channels=CHANNELS, tol=None):
     """Return (passed, worst) between two successive cycle fits.
+
+    tol, if given, maps channel -> (mean °C, relative amplitude, phase rad) and replaces tolerances().
 
     worst holds the largest change of each kind and 'ratio', the largest change/limit (pass if <= 1).
     """
@@ -69,7 +71,7 @@ def compare(previous, current, channels=CHANNELS):
         dphi = (current['phi'][c] - previous['phi'][c] + math.pi) % (2*math.pi) - math.pi
         dmean = abs(current['mean'][c] - previous['mean'][c])
         damp = abs(current['B'][c] - previous['B'][c])/previous['B'][c]
-        tol_mean, tol_amp, tol_phase = tolerances(previous, current, c)
+        tol_mean, tol_amp, tol_phase = tol[c] if tol else tolerances(previous, current, c)
         worst['mean'] = max(worst['mean'], dmean)
         worst['amp'] = max(worst['amp'], damp)
         worst['phase'] = max(worst['phase'], abs(dphi))
@@ -77,11 +79,11 @@ def compare(previous, current, channels=CHANNELS):
     return worst['ratio'] <= 1.0, worst
 
 
-def settling_status(cycles, channels=CHANNELS):
+def settling_status(cycles, channels=CHANNELS, tol=None):
     """Walk the cycles. Returns (per-cycle results, settled_from_index or None, retained index list)."""
     results, streak, settled_at, retained = [], 0, None, []
     for i in range(1, len(cycles)):
-        passed, worst = compare(cycles[i - 1], cycles[i], channels)
+        passed, worst = compare(cycles[i - 1], cycles[i], channels, tol)
         results.append((i, passed, worst))
         if settled_at is None:
             streak = streak + 1 if passed else 0
@@ -90,6 +92,8 @@ def settling_status(cycles, channels=CHANNELS):
         elif i >= settled_at:
             if passed:
                 retained.append(i)
+                if len(retained) >= RETAIN_CYCLES:
+                    break  # Done: later cycles cannot undo an already complete retained set.
             else:
                 # A failure after settling restarts the test.
                 settled_at, streak, retained = None, 0, []
