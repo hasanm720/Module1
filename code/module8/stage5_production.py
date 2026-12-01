@@ -66,7 +66,8 @@ def tolerances():
     return tol
 
 
-def main():
+def production_fits():
+    """Return one dict per period: retained interval and per-channel fit (mean, drift, B, uB, lag, ulag, sd)."""
     tol = tolerances()
     out = []
     for period, name, source, override in RECORDS:
@@ -98,6 +99,11 @@ def main():
                         kept=kept, fails=fails, t0=a['start'], t1=b['end'], n=n, res=res,
                         sat=int((np.abs(pwm[m]) >= 255).sum()), t1max=float(temps['T1_C'].max()),
                         tecmax=float(temps['TEC_C'].max()), runmin=t[-1]/60, ncyc=len(cyc)))
+    return out
+
+
+def main():
+    out = production_fits()
 
     print('| Period (s) | Record | Source | Run (min) | Retained cycles | Interval (s) | Fails in interval | PWM sat. | Peak TEC / T1 (°C) |')
     print('|---|---|---|---|---|---|---|---|---|')
