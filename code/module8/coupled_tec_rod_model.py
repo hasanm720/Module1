@@ -29,11 +29,14 @@ SENSOR_FRACS = [0, 0.12, 0.28, 0.48, 0.72, 0.95]
 TAU_SENSOR = 2.0
 
 
-def simulate(period, Ta, Tb, kp, ki, duration, material='aluminum', diam_mm=12.7, len_mm=300.0, record_dt=0.25):
+def simulate(period, Ta, Tb, kp, ki, duration, material='aluminum', diam_mm=12.7, len_mm=300.0, record_dt=0.25,
+             sensor_mm=None):
     """Run the coupled model with PI on T0 and T_set = Ta + Tb sin(2 pi t / period).
 
     kp in % duty per °C, ki in % duty per (°C s); ki = 0 turns the I term off (P only).
     Returns a dict of arrays sampled every record_dt: t, duty (%), pwm (counts), tec (rod-side plate), sp, T (6 x n).
+    sensor_mm: six positions along the rod from the TEC end (default: the simulator's fixed fractions).
+    The PID always senses the first one (the simulator's T0).
     """
     k, rho, c = MATERIALS[material]
     d, L = diam_mm/1000, len_mm/1000
@@ -53,7 +56,8 @@ def simulate(period, Ta, Tb, kp, ki, duration, material='aluminum', diam_mm=12.7
     pid_acc = chart_acc = 0.0
     time = 0.0
     idx = []
-    for f in SENSOR_FRACS:
+    fracs = SENSOR_FRACS if sensor_mm is None else [x/len_mm for x in sensor_mm]
+    for f in fracs:
         x = f*(N - 1)
         j = min(N - 2, int(math.floor(x)))
         idx.append((j, x - j))
@@ -111,5 +115,5 @@ def simulate(period, Ta, Tb, kp, ki, duration, material='aluminum', diam_mm=12.7
     out = {key: np.array(v) for key, v in rec.items()}
     out['T'] = out['T'].T
     out['pwm'] = out['duty']*255/100
-    out['positions_mm'] = np.array(SENSOR_FRACS)*len_mm
+    out['positions_mm'] = np.array(fracs)*len_mm
     return out
