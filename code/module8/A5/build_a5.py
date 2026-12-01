@@ -23,17 +23,6 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Image, Table, TableStyle,
                                 PageBreak, HRFlowable, KeepTogether)
 from reportlab.pdfgen import canvas
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.lib.fonts import addMapping
-
-# DejaVu Sans (bundled with matplotlib) has ℓ, superscript minus and digits, which Helvetica lacks.
-_FONTS = Path(matplotlib.get_data_path())/'fonts/ttf'
-for name, file in (('DejaVu', 'DejaVuSans.ttf'), ('DejaVu-Bold', 'DejaVuSans-Bold.ttf'),
-                   ('DejaVu-Oblique', 'DejaVuSans-Oblique.ttf'), ('DejaVu-BoldOblique', 'DejaVuSans-BoldOblique.ttf')):
-    pdfmetrics.registerFont(TTFont(name, str(_FONTS/file)))
-for bold, italic, name in ((0, 0, 'DejaVu'), (1, 0, 'DejaVu-Bold'), (0, 1, 'DejaVu-Oblique'), (1, 1, 'DejaVu-BoldOblique')):
-    addMapping('DejaVu', bold, italic, name)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -43,13 +32,13 @@ REPO_URL = 'https://github.com/hasanm720/Module1/blob'
 DATE = 'November 30, 2026'
 
 STYLES = {
-    'body': ParagraphStyle('body', fontName='DejaVu', fontSize=9.5, leading=13.5, spaceAfter=8),
-    'title': ParagraphStyle('title', fontName='DejaVu', fontSize=18, leading=23, spaceAfter=6),
-    'heading': ParagraphStyle('heading', fontName='DejaVu', fontSize=14, leading=18, spaceBefore=4, spaceAfter=7),
-    'sub': ParagraphStyle('sub', fontName='DejaVu-Bold', fontSize=10, leading=14, spaceBefore=7, spaceAfter=5),
-    'caption': ParagraphStyle('caption', fontName='DejaVu-Oblique', fontSize=8.5, leading=11.5, spaceAfter=12),
-    'table': ParagraphStyle('table', fontName='DejaVu', fontSize=8.5, leading=11),
-    'answer': ParagraphStyle('answer', fontName='DejaVu', fontSize=10, leading=14.5, spaceAfter=10,
+    'body': ParagraphStyle('body', fontName='Helvetica', fontSize=10, leading=16, spaceAfter=9),
+    'title': ParagraphStyle('title', fontName='Helvetica', fontSize=18, leading=23, spaceAfter=6),
+    'heading': ParagraphStyle('heading', fontName='Helvetica', fontSize=14, leading=18, spaceBefore=4, spaceAfter=7),
+    'sub': ParagraphStyle('sub', fontName='Helvetica-Bold', fontSize=10, leading=14, spaceBefore=7, spaceAfter=5),
+    'caption': ParagraphStyle('caption', fontName='Helvetica-Oblique', fontSize=8.5, leading=13, spaceAfter=12),
+    'table': ParagraphStyle('table', fontName='Helvetica', fontSize=8.5, leading=12.5),
+    'answer': ParagraphStyle('answer', fontName='Helvetica', fontSize=10.5, leading=17, spaceAfter=10,
                              backColor='#eef4fb', borderPadding=6, leftIndent=6, rightIndent=6, spaceBefore=4),
 }
 WIDTH = 511
@@ -247,12 +236,22 @@ class NumberedCanvas(canvas.Canvas):
         count = len(self.states)
         for state in self.states:
             self.__dict__.update(state)
-            self.setFont('DejaVu', 6)
+            self.setFont('Helvetica', 6)
             self.drawString(42, 824, 'A5_Chen · a5_angstrom_derivation_plan.md')
             self.drawRightString(553, 824, '2026-11-30')
             self.drawCentredString(297.5, 23, f'{self._pageNumber} / {count}')
             canvas.Canvas.showPage(self)
         canvas.Canvas.save(self)
+
+
+SUPER = str.maketrans('⁻⁰¹²³⁴⁵⁶⁷⁸⁹', '−0123456789')
+
+
+def pdf_text(text):
+    """PDF-only: ℓ as italic l, runs of Unicode superscripts as <super> (both missing from Helvetica)."""
+    text = text.replace('ℓ', '<i>l</i>').replace('≪', '&lt;&lt;')
+    text = text.replace('ᵢ', '<sub>i</sub>').replace('₀', '<sub>0</sub>')
+    return re.sub('[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+', lambda m: '<super>' + m.group(0).translate(SUPER) + '</super>', text)
 
 
 def plain(text):
@@ -268,14 +267,14 @@ def render():
     story, markdown, n = [], [], 0
     for kind, value, extra in blocks:
         if kind == 'answer':
-            story.append(Paragraph('<b>Answer.</b> ' + value, STYLES['answer']))
+            story.append(Paragraph('<b>Answer.</b> ' + pdf_text(value), STYLES['answer']))
             markdown.append('> **Answer.** ' + plain(value) + '\n')
             continue
         if kind in ('title', 'h', 'sub', 'p'):
             style = STYLES[{'title': 'title', 'h': 'heading', 'sub': 'sub', 'p': 'body'}[kind]]
             if kind == 'h':
                 story.append(HRFlowable(width='100%', thickness=.6, color=colors.grey, spaceBefore=3, spaceAfter=6))
-            story.append(Paragraph(value, style))
+            story.append(Paragraph(pdf_text(value), style))
             markdown.append({'title': '# ', 'h': '## ', 'sub': '### ', 'p': ''}[kind] + plain(value) + '\n')
         elif kind == 'eq':
             n += 1; path = temp/f'eq{n}.png'
@@ -289,7 +288,7 @@ def render():
             head, rows = value
             widths = extra or [1]*len(head)
             widths = [w*WIDTH/sum(widths) for w in widths]
-            cells = [[Paragraph(xml.escape(str(c)), STYLES['table']) for c in row] for row in [head] + rows]
+            cells = [[Paragraph(pdf_text(xml.escape(str(c))), STYLES['table']) for c in row] for row in [head] + rows]
             tab = Table(cells, colWidths=widths, repeatRows=1, hAlign='LEFT')
             tab.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#eeeeee')),
                                      ('LINEBELOW', (0, 0), (-1, 0), .6, colors.grey),
@@ -304,7 +303,7 @@ def render():
             with PILImage.open(value) as im: w, hp = im.size
             height = min(WIDTH*hp/w, 560)
             img = Image(str(value), width=height*w/hp, height=height)
-            story.append(KeepTogether([img, Spacer(1, 3), Paragraph(extra, STYLES['caption'])]))
+            story.append(KeepTogether([img, Spacer(1, 3), Paragraph(pdf_text(extra), STYLES['caption'])]))
             markdown.append(f'![{plain(extra)}](../figures/module_08/{value.name})\n\n*{plain(extra)}*\n')
         elif kind == 'page':
             story.append(PageBreak())
