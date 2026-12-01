@@ -1,12 +1,12 @@
 # A5 — S18 Evidence, Boundary-Control Analysis, and Angstrom Theory
 
-Kyle Chen · PHYS 39a · team data with Muhammad Hasan · November 30, 2026. Analysis code and data: repository hasanm720/Module1, branch mainv2, commit [0ffc4f7](https://github.com/hasanm720/Module1/blob/0ffc4f75dced8f61447f0d6d2d74f0c0acaf3d0e/.).
+Kyle Chen · PHYS 39a · team data with Muhammad Hasan · November 30, 2026. Analysis code and data: repository hasanm720/Module1, branch mainv2, commit [538403f](https://github.com/hasanm720/Module1/blob/538403f927e896e2572fa140d325450efacbaa3e/.).
 
 ## Part 1 — Evidence that the S18 procedure was followed
 
-**S18 record:** the team evidence table, one row per step S18.1–S18.10 with the result, links and departures from the procedure: [docs/tables/module_08/s18_evidence_table.md](https://github.com/hasanm720/Module1/blob/0ffc4f75dced8f61447f0d6d2d74f0c0acaf3d0e/docs/tables/module_08/s18_evidence_table.md). Each step also has its own write-up in [docs/module_notes/module_08](https://github.com/hasanm720/Module1/blob/0ffc4f75dced8f61447f0d6d2d74f0c0acaf3d0e/docs/module_notes/module_08).
+**S18 record:** the team evidence table, one row per step S18.1–S18.10 with the result, links and departures from the procedure: [docs/tables/module_08/s18_evidence_table.md](https://github.com/hasanm720/Module1/blob/538403f927e896e2572fa140d325450efacbaa3e/docs/tables/module_08/s18_evidence_table.md). Each step also has its own write-up in [docs/module_notes/module_08](https://github.com/hasanm720/Module1/blob/538403f927e896e2572fa140d325450efacbaa3e/docs/module_notes/module_08).
 
-**Data and code:** raw six-channel records in [data/module_08](https://github.com/hasanm720/Module1/blob/0ffc4f75dced8f61447f0d6d2d74f0c0acaf3d0e/data/module_08); analysis in [code/module8](https://github.com/hasanm720/Module1/blob/0ffc4f75dced8f61447f0d6d2d74f0c0acaf3d0e/code/module8) at commit 0ffc4f7. **Figure sources:** each caption names its run and interval. All records were taken with the Arduino connected and the Python GUI displaying and saving every record.
+**Data and code:** raw six-channel records in [data/module_08](https://github.com/hasanm720/Module1/blob/538403f927e896e2572fa140d325450efacbaa3e/data/module_08); analysis in [code/module8](https://github.com/hasanm720/Module1/blob/538403f927e896e2572fa140d325450efacbaa3e/code/module8) at commit 538403f. **Figure sources:** each caption names its run and interval. All records were taken with the Arduino connected and the Python GUI displaying and saving every record.
 
 ## Part 2 — Question 1: What made the measured TEC temperature track the setpoint, and why?
 
@@ -99,5 +99,5 @@ $$
 
 Heat moves along the rod by diffusion with κ = (6.87 ± 0.18) × 10⁻⁵ m²/s, consistent across 200–500 s and with aluminium, and the measured decay and delay of the oscillation follow the predicted e^(−qx) and q′x laws at all five periods. Heat loss to the air is clearly present (mL ≈ 1.4), but its size is uncertain: the oscillation implies ν ≈ 2.5 × 10⁻³ s⁻¹, the mean profile about 1.5× less. The conclusion is limited by ν's sensitivity to q² − q′², the T∞ and T3-offset uncertainty, and the 100 s outlier. **Next measurement:** a common-bath recalibration at about 35 °C to remove sensor offsets, followed by a steady (non-oscillating) 40 °C run with T∞ measured next to the rod, to test whether one h describes both the steady and the oscillating losses.
 
-Build: [code/module8/A5/build_a5.py](https://github.com/hasanm720/Module1/blob/0ffc4f75dced8f61447f0d6d2d74f0c0acaf3d0e/code/module8/A5/build_a5.py). Full derivations, per-period figures and diagnostics are linked from the step files; they are not repeated here.
+Build: [code/module8/A5/build_a5.py](https://github.com/hasanm720/Module1/blob/538403f927e896e2572fa140d325450efacbaa3e/code/module8/A5/build_a5.py). Full derivations, per-period figures and diagnostics are linked from the step files; they are not repeated here.
 
