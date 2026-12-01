@@ -1,0 +1,24 @@
+2026-11-30T15:34:14 GUI connected to /dev/cu.usbmodem101
+2026-11-30T15:34:17 GUI heartbeat write failed: SerialTimeoutException('Write timeout')
+2026-11-30T15:34:17 GUI heartbeat late: 1.16 s since last PING
+2026-11-30T15:34:18 GUI start request: mode PI, Kp 25, Ki 0.5, r 2.83, schedule [(6000.0, 40.0, 16.0, 500.0)]
+2026-11-30T15:34:20 EVENT,4754,HOLD,ON
+2026-11-30T15:34:20 EVENT,4982,START,PI,25.000,0.5000,2.830,255
+2026-11-30T15:34:20 EVENT,4984,STEP,1,6000.0,40.00,16.00,500.0
+2026-11-30T15:35:29 GUI heartbeat write failed: SerialTimeoutException('Write timeout')
+2026-11-30T15:35:29 GUI heartbeat late: 1.03 s since last PING
+2026-11-30T17:04:01 GUI STOP pressed
+2026-11-30T17:04:01 EVENT,5385154,END,STOPPED
+2026-11-30T17:04:03 GUI STOP pressed
+2026-11-30T17:04:07 GUI heartbeat write failed: SerialException('write failed: [Errno 6] Device not configured')
+2026-11-30T17:16:28 GUI heartbeat late: 2.02 s since last PING
+2026-11-30T17:44:53 GUI heartbeat late: 1.11 s since last PING
+2026-11-30T17:45:48 GUI heartbeat late: 1.17 s since last PING
+2026-11-30T17:46:58 GUI heartbeat late: 1.06 s since last PING
+2026-11-30T18:17:27 GUI heartbeat late: 1.26 s since last PING
+2026-11-30T19:25:45 GUI heartbeat late: 1.01 s since last PING
+2026-11-30T19:48:12 GUI heartbeat late: 1.08 s since last PING
+2026-11-30T19:48:16 GUI heartbeat late: 1.17 s since last PING
+2026-11-30T20:00:20 GUI heartbeat late: 1.06 s since last PING
+2026-11-30T20:31:10 GUI heartbeat late: 1.10 s since last PING
+2026-11-30T20:49:06 GUI heartbeat late: 1.03 s since last PING
