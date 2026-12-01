@@ -1,14 +1,16 @@
 # A5 — S18 Evidence, Boundary-Control Analysis, and Angstrom Theory
 
-Kyle Chen · PHYS 39a · team data with Muhammad Hasan · November 30, 2026. Analysis code and data: repository hasanm720/Module1, branch mainv2, commit [343e661](https://github.com/hasanm720/Module1/blob/343e661be6d097c0b4b42fbbf6f8656386a1bc8d/.).
+Kyle Chen · PHYS 39a · team data with Muhammad Hasan · November 30, 2026. Analysis code and data: repository hasanm720/Module1, branch mainv2, commit [0ffc4f7](https://github.com/hasanm720/Module1/blob/0ffc4f75dced8f61447f0d6d2d74f0c0acaf3d0e/.).
 
 ## Part 1 — Evidence that the S18 procedure was followed
 
-**S18 record:** the team evidence table, one row per step S18.1–S18.10 with the result, links and departures from the procedure: [docs/tables/module_08/s18_evidence_table.md](https://github.com/hasanm720/Module1/blob/343e661be6d097c0b4b42fbbf6f8656386a1bc8d/docs/tables/module_08/s18_evidence_table.md). Each step also has its own write-up in [docs/module_notes/module_08](https://github.com/hasanm720/Module1/blob/343e661be6d097c0b4b42fbbf6f8656386a1bc8d/docs/module_notes/module_08).
+**S18 record:** the team evidence table, one row per step S18.1–S18.10 with the result, links and departures from the procedure: [docs/tables/module_08/s18_evidence_table.md](https://github.com/hasanm720/Module1/blob/0ffc4f75dced8f61447f0d6d2d74f0c0acaf3d0e/docs/tables/module_08/s18_evidence_table.md). Each step also has its own write-up in [docs/module_notes/module_08](https://github.com/hasanm720/Module1/blob/0ffc4f75dced8f61447f0d6d2d74f0c0acaf3d0e/docs/module_notes/module_08).
 
-**Data and code:** raw six-channel records in [data/module_08](https://github.com/hasanm720/Module1/blob/343e661be6d097c0b4b42fbbf6f8656386a1bc8d/data/module_08); analysis in [code/module8](https://github.com/hasanm720/Module1/blob/343e661be6d097c0b4b42fbbf6f8656386a1bc8d/code/module8) at commit 343e661. **Figure sources:** each caption names its run and interval. All records were taken with the Arduino connected and the Python GUI displaying and saving every record.
+**Data and code:** raw six-channel records in [data/module_08](https://github.com/hasanm720/Module1/blob/0ffc4f75dced8f61447f0d6d2d74f0c0acaf3d0e/data/module_08); analysis in [code/module8](https://github.com/hasanm720/Module1/blob/0ffc4f75dced8f61447f0d6d2d74f0c0acaf3d0e/code/module8) at commit 0ffc4f7. **Figure sources:** each caption names its run and interval. All records were taken with the Arduino connected and the Python GUI displaying and saving every record.
 
 ## Part 2 — Question 1: What made the measured TEC temperature track the setpoint, and why?
+
+> **Answer.** **Tuned PI feedback made the TEC track the setpoint.** Open-loop drive (raw PWM or feedforward) cannot track because the TEC responds slowly, so its swing shrinks and lags. Feedback measures the error and pushes harder; the integral term removes the steady offset that P-only control leaves; and raising K_p cuts the remaining lag. With K_p = 25 PWM/°C and K_i = 0.5 PWM/(°C·s), the TEC met all our criteria at 100, 200 and 300 s.
 
 **Raw sinusoidal PWM gives a sinusoid, not the requested one.** Zero-centered PWM (u = 50 sin ωt, S18.3) produced a nearly sinusoidal TEC temperature, but with a mean 5.4–5.8 °C above room even though the PWM averaged zero, and a residual repeating twice per cycle (0.54 °C on a 4.24 °C fundamental at 100 s). Heating and cooling have different susceptibilities (χh = 0.53, χc = 0.19 °C/PWM), so the two half-cycles respond differently. Staying on the heating branch (u = 34 + 30 sin ωt, S18.4) cut the residual to 0.07 °C (2 %). A clean sinusoid is therefore necessary but not sufficient: the waveform must also have the requested mean, amplitude and phase.
 
@@ -33,6 +35,8 @@ Kyle Chen · PHYS 39a · team data with Muhammad Hasan · November 30, 2026. Ana
 
 ## Part 3 — Question 2: What do the characteristic lengths mean in T(x,t)?
 
+> **Answer.** **Each length is how far along the rod one part of the temperature changes by a set amount:** ℓ_mean = 1/m is where the average excess temperature falls by e, ℓ_amp = 1/q is where the oscillation swing falls by e, and ℓ_phase = 1/q′ is the distance for one radian of delay. ℓ_mean depends only on heat loss vs conduction, so it is the same at every period (≈ 165 mm); ℓ_amp and ℓ_phase grow with the period (47 → 95 mm and 48 → 116 mm from 100 to 500 s) because slower oscillations reach farther.
+
 With θ = T − T∞, the rod obeys ∂θ/∂t = κ ∂²θ/∂x² − νθ. With the measured T1 waveform as the boundary at x = 0 and an insulated tip at x = L = 283 mm, the settled solution used to interpret the data is
 
 $$
@@ -48,6 +52,8 @@ with m = √(ν/κ) and q + iq′ = √((ν + iω)/κ). The mean uses the finite
 **Signal quality and sensor placement.** At 100 s, ℓ_amp = 47 mm: the swing falls from 5.8 °C at T1 to 0.08 °C at T6 (200 mm), close to the noise, while the lag exceeds 4 rad. At 500 s, ℓ_amp = 95 mm, so all sensors see a usable swing, but the far sensors now feel the insulated tip. A one-radian lag is resolvable inside the 0–201 mm sensor span at every period (ℓ_phase = 48–116 mm). Short periods resolve phase but lose the far sensors; long periods keep amplitude but bring in the tip. In the 300 s histories of Question 4 (ℓ_amp = 76 mm, ℓ_phase = 86 mm), the swing drops from 8.7 °C at T1 to 2.3 °C at T3 (101 mm) and the peak arrives 56 s later.
 
 ## Question 3: How do the measurements determine diffusivity and heat loss?
+
+> **Answer.** **How fast the swing shrinks (q) and how fast the phase lags (q′) along the rod give κ and ν directly:** κ = ω/(2qq′) and ν = κ(q² − q′²). Our rod gives κ = (6.87 ± 0.18) × 10⁻⁵ m²/s, the same at 200–500 s and matching aluminium, and ν = (2.52 ± 0.20) × 10⁻³ s⁻¹. κ is well determined; ν is not, because the steady mean profile implies about 1.5× less heat loss than the oscillation does.
 
 For each period and sensor, a common time fit over five settled cycles gives the mean aᵢ, amplitude Bᵢ and phase φᵢ. A straight-line fit of ln Bᵢ vs x gives −q, and of the unwrapped phase lag vs x gives q′. Substituting the settled solution into the rod equation gives q² − q′² = ν/κ and 2qq′ = ω/κ, so
 
@@ -75,6 +81,8 @@ $$
 
 ## Question 4: How well do theory, experiment and simulation agree?
 
+> **Answer.** **They agree on how heat moves through the rod, but not on the boundary or the mean.** Starting from the measured T1, theory and simulation both reproduce the downstream decay and delay (amplitudes within 1–13 %, phases within 0.03 rad). The simulation over-predicts the rod-base swing by 43 % because it controls the rod end directly, and theory under-predicts the downstream mean by up to 1.6 °C, the same heat-loss mismatch as in Question 3.
+
 ![Figure 4 — Settled 300 s production run (cycles 5–9, t = 1200–2700 s): measured T1, T3, T6; analytical prediction using the measured T1 boundary and the reference (κ, ν); and the numerical TEC + rod model (course simulator, measured geometry and sensor positions, our PI gains in % duty). Aligned by the requested-setpoint phase.](../figures/module_08/stage6_experiment_theory_simulation_300s.png)
 
 *Figure 4 — Settled 300 s production run (cycles 5–9, t = 1200–2700 s): measured T1, T3, T6; analytical prediction using the measured T1 boundary and the reference (κ, ν); and the numerical TEC + rod model (course simulator, measured geometry and sensor positions, our PI gains in % duty). Aligned by the requested-setpoint phase.*
@@ -87,7 +95,9 @@ $$
 
 ## Conclusion
 
+> **Answer.** **Heat spreads along the rod by diffusion at a rate we measured well (κ ≈ 6.9 × 10⁻⁵ m²/s, aluminium), while heat lost to the air is clearly present but its size is uncertain to about a factor of 1.5.**
+
 Heat moves along the rod by diffusion with κ = (6.87 ± 0.18) × 10⁻⁵ m²/s, consistent across 200–500 s and with aluminium, and the measured decay and delay of the oscillation follow the predicted e^(−qx) and q′x laws at all five periods. Heat loss to the air is clearly present (mL ≈ 1.4), but its size is uncertain: the oscillation implies ν ≈ 2.5 × 10⁻³ s⁻¹, the mean profile about 1.5× less. The conclusion is limited by ν's sensitivity to q² − q′², the T∞ and T3-offset uncertainty, and the 100 s outlier. **Next measurement:** a common-bath recalibration at about 35 °C to remove sensor offsets, followed by a steady (non-oscillating) 40 °C run with T∞ measured next to the rod, to test whether one h describes both the steady and the oscillating losses.
 
-Build: [code/module8/A5/build_a5.py](https://github.com/hasanm720/Module1/blob/343e661be6d097c0b4b42fbbf6f8656386a1bc8d/code/module8/A5/build_a5.py). Full derivations, per-period figures and diagnostics are linked from the step files; they are not repeated here.
+Build: [code/module8/A5/build_a5.py](https://github.com/hasanm720/Module1/blob/0ffc4f75dced8f61447f0d6d2d74f0c0acaf3d0e/code/module8/A5/build_a5.py). Full derivations, per-period figures and diagnostics are linked from the step files; they are not repeated here.
 
