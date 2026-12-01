@@ -18,6 +18,7 @@ Per period:
      the fit residual scatter, T_inf (+-0.25 °C), L (+-2 mm) and positions (+-0.5 mm).
 Writes docs/figures/module_08/stage6_spatial_fits.png and prints the results.
 """
+import json
 import math
 from pathlib import Path
 import sys
@@ -182,6 +183,14 @@ def main():
     out = REPO/'docs/figures/module_08/stage6_spatial_fits.png'
     fig.savefig(out, dpi=140)
     print(f'Figure: {out}')
+    keep = ('period', 'q', 'uq', 'qp', 'uqp', 'mA', 'umA', 'kappa', 'ukappa', 'nu', 'unu', 'mu', 'umu', 'm', 'um', 'th0')
+    res = [{**{k: float(f[k]) for k in keep}, 'used': [TAG[c] for c, u in zip(ROD, f['used']) if u],
+            'a': f['a'].tolist(), 'B': f['B'].tolist(), 'lag': f['lag'].tolist(), 'c0b': float(f['c0b']),
+            'c0p': float(f['c0p'])} for f in fits]
+    path = REPO/'data/module_08/stage6_spatial_fits_results.json'
+    path.write_text(json.dumps({'L_m': L, 'uL_m': UL, 'T_inf_C': T_INF, 'uT_inf_C': UT_INF, 'x_m': X.tolist(),
+                                'periods': res}, indent=1))
+    print(f'Results: {path}')
     return fits
 
 
