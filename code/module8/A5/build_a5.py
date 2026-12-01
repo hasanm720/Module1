@@ -38,6 +38,8 @@ STYLES = {
     'sub': ParagraphStyle('sub', fontName='Helvetica-Bold', fontSize=10, leading=14, spaceBefore=7, spaceAfter=5),
     'caption': ParagraphStyle('caption', fontName='Helvetica-Oblique', fontSize=8.5, leading=11.5, spaceAfter=12),
     'table': ParagraphStyle('table', fontName='Helvetica', fontSize=8.5, leading=11),
+    'answer': ParagraphStyle('answer', fontName='Helvetica', fontSize=10.5, leading=15, spaceAfter=10,
+                             backColor='#eef4fb', borderPadding=6, leftIndent=6, rightIndent=6, spaceBefore=4),
 }
 WIDTH = 511
 blocks = []
@@ -50,6 +52,7 @@ def sub(text): add('sub', text)
 def eq(latex): add('eq', latex)
 def table(head, rows, widths=None): add('table', (head, rows), widths)
 def figure(path, caption): add('figure', path, caption)
+def answer(text): add('answer', text)
 
 
 def prepare_report(commit):
@@ -74,6 +77,11 @@ def prepare_report(commit):
       'All records were taken with the Arduino connected and the Python GUI displaying and saving every record.')
 
     h('Part 2 — Question 1: What made the measured TEC temperature track the setpoint, and why?')
+    answer('<b>Tuned PI feedback made the TEC track the setpoint.</b> Open-loop drive (raw PWM or feedforward) cannot '
+           'track because the TEC responds slowly, so its swing shrinks and lags. Feedback measures the error and '
+           'pushes harder; the integral term removes the steady offset that P-only control leaves; and raising K_p '
+           'cuts the remaining lag. With K_p = 25 PWM/°C and K_i = 0.5 PWM/(°C·s), the TEC met all our criteria at '
+           '100, 200 and 300 s.')
     p('<b>Raw sinusoidal PWM gives a sinusoid, not the requested one.</b> Zero-centered PWM (u = 50 sin ωt, S18.3) '
       'produced a nearly sinusoidal TEC temperature, but with a mean 5.4–5.8 °C above room even though the PWM '
       'averaged zero, and a residual repeating twice per cycle (0.54 °C on a 4.24 °C fundamental at 100 s). Heating '
@@ -113,6 +121,11 @@ def prepare_report(commit):
       'analysis therefore starts from the measured T1 waveform.')
 
     h('Part 3 — Question 2: What do the characteristic lengths mean in T(x,t)?')
+    answer('<b>Each length is how far along the rod one part of the temperature changes by a set amount:</b> '
+           'ℓ_mean = 1/m is where the average excess temperature falls by e, ℓ_amp = 1/q is where the oscillation '
+           'swing falls by e, and ℓ_phase = 1/q′ is the distance for one radian of delay. ℓ_mean depends only on '
+           'heat loss vs conduction, so it is the same at every period (≈ 165 mm); ℓ_amp and ℓ_phase grow with the '
+           'period (47 → 95 mm and 48 → 116 mm from 100 to 500 s) because slower oscillations reach farther.')
     p('With θ = T − T∞, the rod obeys ∂θ/∂t = κ ∂²θ/∂x² − νθ. With the measured T1 waveform as the boundary at '
       'x = 0 and an insulated tip at x = L = 283 mm, the settled solution used to interpret the data is')
     eq(r'T(x,t)=T_\infty+(a_0-T_\infty)\frac{\cosh[m(L-x)]}{\cosh(mL)}+B_0\,e^{-qx}\cos(\omega t-q^\prime x+\phi_0)')
@@ -137,6 +150,10 @@ def prepare_report(commit):
       'arrives 56 s later.')
 
     h('Question 3: How do the measurements determine diffusivity and heat loss?')
+    answer('<b>How fast the swing shrinks (q) and how fast the phase lags (q′) along the rod give κ and ν '
+           'directly:</b> κ = ω/(2qq′) and ν = κ(q² − q′²). Our rod gives κ = (6.87 ± 0.18) × 10⁻⁵ m²/s, the same '
+           'at 200–500 s and matching aluminium, and ν = (2.52 ± 0.20) × 10⁻³ s⁻¹. κ is well determined; ν is not, '
+           'because the steady mean profile implies about 1.5× less heat loss than the oscillation does.')
     p('For each period and sensor, a common time fit over five settled cycles gives the mean aᵢ, amplitude Bᵢ and '
       'phase φᵢ. A straight-line fit of ln Bᵢ vs x gives −q, and of the unwrapped phase lag vs x gives q′. '
       'Substituting the settled solution into the rod equation gives q² − q′² = ν/κ and 2qq′ = ω/κ, so')
@@ -169,6 +186,11 @@ def prepare_report(commit):
       'ν comes from the small difference q² − q′², it is far less certain than κ.')
 
     h('Question 4: How well do theory, experiment and simulation agree?')
+    answer('<b>They agree on how heat moves through the rod, but not on the boundary or the mean.</b> Starting '
+           'from the measured T1, theory and simulation both reproduce the downstream decay and delay (amplitudes '
+           'within 1–13 %, phases within 0.03 rad). The simulation over-predicts the rod-base swing by 43 % because '
+           'it controls the rod end directly, and theory under-predicts the downstream mean by up to 1.6 °C, the '
+           'same heat-loss mismatch as in Question 3.')
     figure(FIG/'stage6_experiment_theory_simulation_300s.png',
            'Figure 4 — Settled 300 s production run (cycles 5–9, t = 1200–2700 s): measured T1, T3, T6; analytical '
            'prediction using the measured T1 boundary and the reference (κ, ν); and the numerical TEC + rod model '
@@ -190,6 +212,9 @@ def prepare_report(commit):
       'with no fitting, so it is an independent test.')
 
     h('Conclusion')
+    answer('<b>Heat spreads along the rod by diffusion at a rate we measured well (κ ≈ 6.9 × 10⁻⁵ m²/s, '
+           'aluminium), while heat lost to the air is clearly present but its size is uncertain to about a factor '
+           'of 1.5.</b>')
     p('Heat moves along the rod by diffusion with κ = (6.87 ± 0.18) × 10⁻⁵ m²/s, consistent across 200–500 s and '
       'with aluminium, and the measured decay and delay of the oscillation follow the predicted e^(−qx) and q′x laws '
       'at all five periods. Heat loss to the air is clearly present (mL ≈ 1.4), but its size is uncertain: the '
@@ -231,6 +256,10 @@ def render():
     temp = Path(tempfile.mkdtemp(prefix='phys39-a5-equations-'))
     story, markdown, n = [], [], 0
     for kind, value, extra in blocks:
+        if kind == 'answer':
+            story.append(Paragraph('<b>Answer.</b> ' + value, STYLES['answer']))
+            markdown.append('> **Answer.** ' + plain(value) + '\n')
+            continue
         if kind in ('title', 'h', 'sub', 'p'):
             style = STYLES[{'title': 'title', 'h': 'heading', 'sub': 'sub', 'p': 'body'}[kind]]
             if kind == 'h':
