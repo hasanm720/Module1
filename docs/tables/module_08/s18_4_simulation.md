@@ -10,4 +10,4 @@
 | Positive-only | 34 | 30 | 2.725 | 0.000 |
 
 **Simulator data:** [zero CSV](../../../data/module_08/s18_4_simulator/s18_4_sim_zero_ua0_ub50_100s.csv), [positive CSV](../../../data/module_08/s18_4_simulator/s18_4_sim_positive_ua34_ub30_100s.csv); screenshots [zero settled](../../../data/module_08/s18_4_simulator/s18_4_sim_zero_ua0_ub50_settled.png), [positive settled](../../../data/module_08/s18_4_simulator/s18_4_sim_positive_ua34_ub30_settled.png).
-**Figure:** [s18_4_simulation.png](../../../docs/figures/module_08/s18_4_simulation.png)
+**Figure:** [s18_4_simulation.png](../../figures/module_08/s18_4_simulation.png)

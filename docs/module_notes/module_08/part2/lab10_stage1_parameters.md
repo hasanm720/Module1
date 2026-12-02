@@ -6,7 +6,7 @@
 
 | Page asks | Status |
 |---|---|
-| One table: every input, fitted and derived quantity, with unit, uncertainty, source | ✅ [lab10_s1_parameter_table.md](../../tables/module_08/lab10_s1_parameter_table.md) |
+| One table: every input, fitted and derived quantity, with unit, uncertainty, source | ✅ [lab10_s1_parameter_table.md](../../../tables/module_08/lab10_s1_parameter_table.md) |
 | Rows: period and ω; sensor positions; d, A, P; q, q′; κ, ν; ρ, c; final k and h | ✅ all present (per period and final) |
 | Uncertainty by analytic, bootstrap or Monte Carlo propagation | ✅ Monte Carlo, 200 000 draws |
 | Include sensor-position uncertainty | ✅ ±0.5 mm, inside the q, q′ uncertainties |
@@ -22,4 +22,4 @@
 - 100 s is listed but not combined (κ 3.5σ high, Stage 6 part B).
 - ρ = 2700 kg/m³ and c = 896 J/(kg·K) from MatWeb (Aluminum 6061-T6); their 1 % and 2 % uncertainties are assumed.
 
-Code: [lab10_parameter_table.py](../../../code/module8/lab10_parameter_table.py)
+Code: [lab10_parameter_table.py](../../../../code/module8/lab10_parameter_table.py)

@@ -14,4 +14,4 @@
 | 200 | PI with selected 100 s gains | 25 | 0.5 | 0.68 | 40.00 | 0.989 | 9.8 | 1.93 | no | [angstrom_raw_s18_7_200_PI_20261123_104956.csv](../../../data/module_08/angstrom_raw_s18_7_200_PI_20261123_104956.csv); meets tolerances; **SELECTED for 200 s**; no retuning needed |
 | 300 | PI with selected 200 s gains | 25 | 0.5 | 0.68 | 40.00 | 1.002 | 6.5 | 1.28 | yes: 2 samples (2 in start-up), 1–1 s | [angstrom_raw_s18_7_300_PI_20261123_111056.csv](../../../data/module_08/angstrom_raw_s18_7_300_PI_20261123_111056.csv); meets tolerances; **SELECTED for 300 s**; no retuning needed |
 
-**Figure:** [s18_7_trials.png](../../../docs/figures/module_08/s18_7_trials.png)
+**Figure:** [s18_7_trials.png](../../figures/module_08/s18_7_trials.png)

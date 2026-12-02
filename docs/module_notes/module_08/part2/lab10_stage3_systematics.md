@@ -1,6 +1,6 @@
 # Lab-10 Stage 3 Systematic Error
 
-**Lab step:** [lab-10, Stage 3 "Systematic Error"](https://sethfraden.github.io/Phys39F26-course/labs/lab-10/): "Discuss at least four of the following and state the expected direction of bias when possible." Done Dec 1. All nine sources are discussed, seven with numbers. Code: [lab10_checks.py](../../../code/module8/lab10_checks.py).
+**Lab step:** [lab-10, Stage 3 "Systematic Error"](https://sethfraden.github.io/Phys39F26-course/labs/lab-10/): "Discuss at least four of the following and state the expected direction of bias when possible." Done Dec 1. All nine sources are discussed, seven with numbers. Code: [lab10_checks.py](../../../../code/module8/lab10_checks.py).
 
 | # | Source | Size in our data | Bias direction |
 |---|---|---|---|

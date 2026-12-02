@@ -23,18 +23,18 @@
 
 - Room **22 °C**; all six sensors 22.0–22.3 °C at start. u = 0 + 50 sin(ωt), the page's initial u_b; it never approached the cutoff, so u_b stayed 50.
 - Runs (all six temperatures + signed PWM logged):
-  - 300 s, 6 cycles: [angstrom_raw_s18_3_zero_300_20261116_100920.csv](../../../data/module_08/angstrom_raw_s18_3_zero_300_20261116_100920.csv)
-  - 200 s, 6 cycles: [angstrom_raw_s18_3_zero_200_20261116_104018.csv](../../../data/module_08/angstrom_raw_s18_3_zero_200_20261116_104018.csv)
-  - 100 s, 8 cycles: [angstrom_raw_s18_3_zero_100_20261116_110514.csv](../../../data/module_08/angstrom_raw_s18_3_zero_100_20261116_110514.csv)
+  - 300 s, 6 cycles: [angstrom_raw_s18_3_zero_300_20261116_100920.csv](../../../../data/module_08/angstrom_raw_s18_3_zero_300_20261116_100920.csv)
+  - 200 s, 6 cycles: [angstrom_raw_s18_3_zero_200_20261116_104018.csv](../../../../data/module_08/angstrom_raw_s18_3_zero_200_20261116_104018.csv)
+  - 100 s, 8 cycles: [angstrom_raw_s18_3_zero_100_20261116_110514.csv](../../../../data/module_08/angstrom_raw_s18_3_zero_100_20261116_110514.csv)
 
 **Fig. 1** — measured TEC and signed PWM, aligned:
 
-![S18.3 zero-centered PWM](../../figures/module_08/s18_3_zero_centered_pwm.png)
+![S18.3 zero-centered PWM](../../../figures/module_08/s18_3_zero_centered_pwm.png)
 
 - Unequal excursions: tall narrow peaks, flat troughs (heating stronger than cooling).
 - Phase lag grows as the period shortens; the wave departs from a sine most at 300 s.
 
-**Table 1** — fitted values ([s18_3_fitted_values.md](../../tables/module_08/s18_3_fitted_values.md)); sine fit over the last 3 complete cycles, lag = TEC behind PWM:
+**Table 1** — fitted values ([s18_3_fitted_values.md](../../../tables/module_08/s18_3_fitted_values.md)); sine fit over the last 3 complete cycles, lag = TEC behind PWM:
 
 | Period (s) | (1) Mean minus room (°C) | (2) Amplitude (°C) | (3) Phase lag (°) |
 |---|---|---|---|
@@ -45,13 +45,13 @@
 - Mean ≈ 5.5 °C above room although PWM averages zero: χh > χc, so heating half-cycles win.
 - Faster drive → smaller amplitude, larger lag (first-order low-pass). tan(lag)/ω gives τ ≈ 57 / 54 / 47 s.
 
-Code: [s18_3_analysis.py](../../../code/module8/s18_3_analysis.py)
+Code: [s18_3_analysis.py](../../../../code/module8/s18_3_analysis.py)
 
 ## Simulate the time-varying temperature
 
 Settings from the page: room = initial = 22 °C, τ = 80 s, χh = 0.46, u_a = 0, u_b = 50. The simulator's lumped mode was reproduced from its source (same equation, RK4 at 0.01 s, settled cycle after 5τ); the 300 s, χc = 0.46 row matches the browser simulator exactly (11.787 °C, 59.2°).
 
-**Table 2** — simulation ([s18_3_simulation.md](../../tables/module_08/s18_3_simulation.md)):
+**Table 2** — simulation ([s18_3_simulation.md](../../../tables/module_08/s18_3_simulation.md)):
 
 | Period (s) | χc (°C/PWM) | (1) Mean minus room (°C) | (2) Amplitude (°C) | (3) Phase lag (°) | (4) Residual amplitude (°C) |
 |---|---|---|---|---|---|
@@ -64,14 +64,14 @@ Settings from the page: room = initial = 22 °C, τ = 80 s, χh = 0.46, u_a = 0,
 
 **Fig. 2** — settled PWM, temperature and residual for both χ settings at 100 s:
 
-![S18.3 one-lump model](../../figures/module_08/s18_3_onelump_model.png)
+![S18.3 one-lump model](../../../figures/module_08/s18_3_onelump_model.png)
 
 - **Residual:** with χh ≠ χc it repeats **twice per PWM cycle** (2ω); with χh = χc it is ≈ 0 (≤ 0.003 °C).
 - **Fixed period, χc halved:** mean rises by (u_b/2)(χh − χc)(2/π) = 3.66 °C; amplitude drops 25 %; lag unchanged; 2ω residual appears.
 - **Fixed χc, longer period:** amplitude grows, lag shrinks; mean shift unchanged.
 - **Boxed solution (equal χ):** A = χu_b/√(1 + (ωτ)²) and tan δ = ωτ give 4.488 / 8.503 / 11.787 °C and 78.7 / 68.3 / 59.2°, exactly the equal-χ rows; mean = room and no residual because the equation is linear.
 
-Code: [s18_3_onelump_sim.py](../../../code/module8/s18_3_onelump_sim.py)
+Code: [s18_3_onelump_sim.py](../../../../code/module8/s18_3_onelump_sim.py)
 
 ## Check The Derivation
 
@@ -87,7 +87,7 @@ Code: [s18_3_onelump_sim.py](../../../code/module8/s18_3_onelump_sim.py)
 
 **Fig. 3** — start-up and one settled cycle, same run:
 
-![S18.3 derivation check](../../figures/module_08/s18_3_derivation_check_300s.png)
+![S18.3 derivation check](../../../figures/module_08/s18_3_derivation_check_300s.png)
 
 ## Compare The Simulation With Your Measurements
 
@@ -96,7 +96,7 @@ Code: [s18_3_onelump_sim.py](../../../code/module8/s18_3_onelump_sim.py)
 
 **Fig. 4** — simulated vs measured TEC, common axis, with residuals:
 
-![S18.3 model vs experiment](../../figures/module_08/s18_3_model_vs_experiment_100s.png)
+![S18.3 model vs experiment](../../../figures/module_08/s18_3_model_vs_experiment_100s.png)
 
 **Table 3** — settled comparison, 100 s (t = 600–700 s):
 
@@ -109,7 +109,7 @@ Code: [s18_3_onelump_sim.py](../../../code/module8/s18_3_onelump_sim.py)
 - **Reproduced:** the upward mean shift (5.5 vs 5.9 °C) and the 2ω residual shape (two bumps per cycle, same phase).
 - **Falls short:** with the measured τ the model is too slow (amplitude 27 % low, lag 10° too large). Matching the lag needs τ ≈ 43 s, but then the amplitude is 48 % too high, so **no single τ fits both**. The rod is a second heat path and time constant that the one-lump model leaves out. The measured residual is ≈ 45 % larger than the model's.
 
-Code: [s18_3_model_vs_experiment.py](../../../code/module8/s18_3_model_vs_experiment.py)
+Code: [s18_3_model_vs_experiment.py](../../../../code/module8/s18_3_model_vs_experiment.py)
 
 ## Prediction (written Nov 18, after the runs)
 

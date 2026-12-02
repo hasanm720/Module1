@@ -19,7 +19,7 @@
 
 ## How it was run
 
-- **Model:** the simulator's coupled TEC + rod mode, ported line by line to Python from its page JavaScript ([coupled_tec_rod_model.py](../../../code/module8/coupled_tec_rod_model.py)). It includes Peltier, Joule, internal conduction, heat sink, contact conductance, the rod (explicit finite differences, 100 nodes, h = 10 W/m²K), and a 2 s lag on each thermistor. PID runs every 0.1 s on T0. Physics step 0.01 s.
+- **Model:** the simulator's coupled TEC + rod mode, ported line by line to Python from its page JavaScript ([coupled_tec_rod_model.py](../../../../code/module8/coupled_tec_rod_model.py)). It includes Peltier, Joule, internal conduction, heat sink, contact conductance, the rod (explicit finite differences, 100 nodes, h = 10 W/m²K), and a 2 s lag on each thermistor. PID runs every 0.1 s on T0. Physics step 0.01 s.
 - **Settings:** aluminum 6061 (our rod is 6061-T6), d = 12.7 mm (simulator step 0.1 mm; measured 12.705), L = 300 mm (overall length), ambient 22 °C, T_set = 40 + 16 sin(2πt/100 s). D term off.
 - **Gains:** our S18.7 experimental gains converted to % duty: K_p 16 PWM/°C → 6.27 %/°C; K_i 0.5 → 0.196 %/(°C·s).
 - 3000 s per run (30 cycles). Settled: over the last 4 cycles T0's per-cycle mean, amplitude and phase change by < 0.001 °C, < 0.01 % and < 0.001 rad, far inside our tolerances (0.10 °C, 5 %, 0.05 rad).
@@ -27,7 +27,7 @@
 
 ## Step 2: what integral action improves
 
-**Table 1** ([s19_focused_control_sim.md](../../tables/module_08/s19_focused_control_sim.md)); T0 vs setpoint, last 3 settled cycles; criteria |mean error| ≤ 1 °C, ratio 0.90–1.10, |lag| ≤ 20°:
+**Table 1** ([s19_focused_control_sim.md](../../../tables/module_08/s19_focused_control_sim.md)); T0 vs setpoint, last 3 settled cycles; criteria |mean error| ≤ 1 °C, ratio 0.90–1.10, |lag| ≤ 20°:
 
 | Run | K_p (%/°C) [PWM/°C] | K_i (%/(°C·s)) [PWM/(°C·s)] | Mean tracking error (°C) | Amplitude ratio (fitted / requested) | Phase shift (°) | RMS tracking error (°C) | PWM saturation | Meets criteria |
 |---|---|---|---|---|---|---|---|---|
@@ -37,7 +37,7 @@
 
 **Fig. 1** — setpoint, T0 (feedback) and TEC plate, with duty:
 
-![Focused control simulation](../../figures/module_08/s19_focused_control_sim.png)
+![Focused control simulation](../../../figures/module_08/s19_focused_control_sim.png)
 
 - **Integral action fixes the mean:** −2.71 → 0.00 °C. P only needs a steady error to hold the 18 °C rise above ambient; the integral supplies that power instead.
 - **It also raises the amplitude** (0.79 → 0.90) and cuts RMS (4.2 → 3.2 °C).
@@ -58,8 +58,8 @@
 | PI 16 / 0.5 | 0.00 / 0.00 | 0.897 / 0.950 | 16.1 / 25.3 |
 | PI 25 / 0.5 | 0.00 / 0.00 | 0.910 / 0.944 | 10.5 / 17.2 |
 
-Experimental values from the [S18.7 trial log](../../tables/module_08/s18_7_trial_log.md). The pattern matches: integral action removes the mean error and raises the amplitude but adds lag, and raising K_p removes that lag. The measured lags are ≈ 7–9° larger, consistent with our slower 0.68 s update and the TEC thermistor's own lag.
+Experimental values from the [S18.7 trial log](../../../tables/module_08/s18_7_trial_log.md). The pattern matches: integral action removes the mean error and raises the amplitude but adds lag, and raising K_p removes that lag. The measured lags are ≈ 7–9° larger, consistent with our slower 0.68 s update and the TEC thermistor's own lag.
 
 **Stage 6 reuse:** the settings match only partly. The period and setpoint match, but the simulator's sensors sit at 0, 36, 84, 144, 216 and 285 mm, while ours are at 0, 50.3, 101.0, 150.3 and 201.0 mm from T1. So this run can be reused for Stage 6 only if sensor positions don't matter there; otherwise rerun the port with our positions.
 
-Code: [s19_focused_control_sim.py](../../../code/module8/s19_focused_control_sim.py)
+Code: [s19_focused_control_sim.py](../../../../code/module8/s19_focused_control_sim.py)

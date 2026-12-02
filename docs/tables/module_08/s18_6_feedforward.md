@@ -10,4 +10,4 @@
 | S18.6 measured response | 33.9 | 30.1 | 41.49 | 3.67 | 71.4 |
 
 **Raw data:** [angstrom_raw_s18_6_feedforward_100_20261118_110221.csv](../../../data/module_08/angstrom_raw_s18_6_feedforward_100_20261118_110221.csv)
-**Figure:** [s18_6_feedforward_response.png](../../../docs/figures/module_08/s18_6_feedforward_response.png)
+**Figure:** [s18_6_feedforward_response.png](../../figures/module_08/s18_6_feedforward_response.png)

@@ -172,4 +172,4 @@ All runs from steps after S18.4 were deleted, because those steps have not been 
 
 ## Lab-09 step answers
 
-Each S18.X step now has its own file in [module_08/](module_08/); tables are in [../tables/module_08/](../tables/module_08/).
+Each step has its own file: lab-09 (Part I) in [module_08/part1/](module_08/part1), lab-10 (Part II) in [module_08/part2/](module_08/part2); tables are in [../tables/module_08/](../tables/module_08).

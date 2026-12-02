@@ -15,13 +15,13 @@
 
 ## Run
 
-u = 33.9 + 30.1 sin(ωt), 100 s, 10 cycles, no feedback, ended DONE. Rod started ≈ 24 °C. [angstrom_raw_s18_6_feedforward_100_20261118_110221.csv](../../../data/module_08/angstrom_raw_s18_6_feedforward_100_20261118_110221.csv)
+u = 33.9 + 30.1 sin(ωt), 100 s, 10 cycles, no feedback, ended DONE. Rod started ≈ 24 °C. [angstrom_raw_s18_6_feedforward_100_20261118_110221.csv](../../../../data/module_08/angstrom_raw_s18_6_feedforward_100_20261118_110221.csv)
 
 **Fig. 1** — TEC, T_set and T1 on one axis, with applied PWM:
 
-![S18.6 feedforward response](../../figures/module_08/s18_6_feedforward_response.png)
+![S18.6 feedforward response](../../../figures/module_08/s18_6_feedforward_response.png)
 
-**Table 1** ([s18_6_feedforward.md](../../tables/module_08/s18_6_feedforward.md)); common time fit, last 3 complete cycles (t = 700–1000 s):
+**Table 1** ([s18_6_feedforward.md](../../../tables/module_08/s18_6_feedforward.md)); common time fit, last 3 complete cycles (t = 700–1000 s):
 
 | 100 s case | u_a (PWM) | u_b (PWM) | Mean TEC temperature (°C) | Oscillation amplitude (°C) | Phase lag relative to setpoint (°) |
 |---|---|---|---|---|---|
@@ -39,4 +39,4 @@ Calculated and applied PWM agree (33.89/30.13 calculated, 33.9/30.1 fitted from 
 
 **Answer:** the mean is close (within 1.5 °C), but the amplitude is far too small and ≈ 71° of lag remains. Feedforward alone cannot produce the requested boundary at 100 s, which motivates feedback in S18.7.
 
-Code: [s18_5_6_feedforward.py](../../../code/module8/s18_5_6_feedforward.py) `--s18-6`
+Code: [s18_5_6_feedforward.py](../../../../code/module8/s18_5_6_feedforward.py) `--s18-6`

@@ -25,16 +25,16 @@
 
 ## Q1. Did sinusoidal PWM produce a sinusoidal TEC temperature?
 
-**Table 1** — waveform shape ([s18_8_waveform_shape.md](../../tables/module_08/s18_8_waveform_shape.md)):
+**Table 1** — waveform shape ([s18_8_waveform_shape.md](../../../tables/module_08/s18_8_waveform_shape.md)):
 
 | 100 s waveform-shape trial | Run link | Fundamental amplitude (°C) | Residual amplitude (°C) |
 |---|---|---|---|
-| Zero-centered PWM (S18.3) | [angstrom_raw_s18_3_zero_100_20261116_110514.csv](../../../data/module_08/angstrom_raw_s18_3_zero_100_20261116_110514.csv) | 4.24 | 0.54 |
-| Positive-only PWM (S18.4) | [angstrom_raw_s18_4_positive_100_20261118_101610.csv](../../../data/module_08/angstrom_raw_s18_4_positive_100_20261118_101610.csv) | 3.53 | 0.07 |
+| Zero-centered PWM (S18.3) | [angstrom_raw_s18_3_zero_100_20261116_110514.csv](../../../../data/module_08/angstrom_raw_s18_3_zero_100_20261116_110514.csv) | 4.24 | 0.54 |
+| Positive-only PWM (S18.4) | [angstrom_raw_s18_4_positive_100_20261118_101610.csv](../../../../data/module_08/angstrom_raw_s18_4_positive_100_20261118_101610.csv) | 3.53 | 0.07 |
 
 **Fig. 1** — TEC, PWM and residual for both drives:
 
-![S18.8 waveform shape](../../figures/module_08/s18_8_waveform_shape.png)
+![S18.8 waveform shape](../../../figures/module_08/s18_8_waveform_shape.png)
 
 - **Positive-only: yes.** Residual 0.07 °C on 3.53 °C (2 %), no visible harmonic.
 - **Zero-centered: mostly, but distorted.** Residual 0.54 °C on 4.24 °C (13 %), repeating twice per cycle.
@@ -42,23 +42,23 @@
 
 ## Q2. How closely did the TEC follow the requested temperature?
 
-**Table 2** — tracking ([s18_8_tracking.md](../../tables/module_08/s18_8_tracking.md)):
+**Table 2** — tracking ([s18_8_tracking.md](../../../tables/module_08/s18_8_tracking.md)):
 
 | 100 s tracking trial | Run link | Mean error (°C) | Fitted / requested amplitude | Phase lag relative to setpoint (°) | RMS tracking error (°C) |
 |---|---|---|---|---|---|
-| Feedforward (S18.6) | [angstrom_raw_s18_6_feedforward_100_20261118_110221.csv](../../../data/module_08/angstrom_raw_s18_6_feedforward_100_20261118_110221.csv) | +1.49 | 0.230 | 71.4 | 10.89 |
-| P only (S18.7) | [angstrom_raw_s18_7_100_P_20261123_100206.csv](../../../data/module_08/angstrom_raw_s18_7_100_P_20261123_100206.csv) | −1.90 | 0.791 | 22.2 | 4.92 |
-| Selected PI (S18.7) | [angstrom_raw_s18_7_100_PI2_20261123_103545.csv](../../../data/module_08/angstrom_raw_s18_7_100_PI2_20261123_103545.csv) | 0.00 | 0.944 | 17.2 | 3.35 |
+| Feedforward (S18.6) | [angstrom_raw_s18_6_feedforward_100_20261118_110221.csv](../../../../data/module_08/angstrom_raw_s18_6_feedforward_100_20261118_110221.csv) | +1.49 | 0.230 | 71.4 | 10.89 |
+| P only (S18.7) | [angstrom_raw_s18_7_100_P_20261123_100206.csv](../../../../data/module_08/angstrom_raw_s18_7_100_P_20261123_100206.csv) | −1.90 | 0.791 | 22.2 | 4.92 |
+| Selected PI (S18.7) | [angstrom_raw_s18_7_100_PI2_20261123_103545.csv](../../../../data/module_08/angstrom_raw_s18_7_100_PI2_20261123_103545.csv) | 0.00 | 0.944 | 17.2 | 3.35 |
 
 **Fig. 2** — TEC vs setpoint, last 3 settled cycles:
 
-![S18.8 tracking](../../figures/module_08/s18_8_tracking.png)
+![S18.8 tracking](../../../figures/module_08/s18_8_tracking.png)
 
 - **Only the selected PI meets all three criteria.**
 - **Feedforward fails** (ratio 0.23, lag 71°, mean +1.5 °C): limited by the TEC's thermal lag, which the steady-state calibration ignores.
 - **P only fails** (mean −1.9 °C, ratio 0.79): P needs a nonzero error to supply power, so it droops.
 - **Integral action** removed the mean error (−1.9 → 0.00 °C) and raised the ratio (0.79 → 0.95), but at K_p 16 the lag stayed 25°. **That is why tuning was needed:** K_p 16 → 25 cut the lag to 17° and RMS to 3.35 °C.
-- **200 and 300 s** ([S18.7 trial log](../../tables/module_08/s18_7_trial_log.md)): the initial PI there was the selected 100 s gains (K_p 25, K_i 0.5) and it was also the selected row, with nothing changed: 200 s ratio 0.989, lag 9.8°; 300 s ratio 1.002, lag 6.5°. At 100 s: initial PI 16/0.5 (lag 25.3°, fails) → selected 25/0.5 (lag 17.2°, meets).
+- **200 and 300 s** ([S18.7 trial log](../../../tables/module_08/s18_7_trial_log.md)): the initial PI there was the selected 100 s gains (K_p 25, K_i 0.5) and it was also the selected row, with nothing changed: 200 s ratio 0.989, lag 9.8°; 300 s ratio 1.002, lag 6.5°. At 100 s: initial PI 16/0.5 (lag 25.3°, fails) → selected 25/0.5 (lag 17.2°, meets).
 - **Limiting factor:** the remaining 17° lag at 100 s comes from thermal lag plus finite K_p. No safety limit blocked the target: PWM saturated only in start-up, TEC peaked at 56.5 °C (< 60), rod base at 46.5 °C (< 56).
 
-Code: [s18_8_comparison.py](../../../code/module8/s18_8_comparison.py)
+Code: [s18_8_comparison.py](../../../../code/module8/s18_8_comparison.py)

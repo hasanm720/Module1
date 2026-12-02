@@ -13,4 +13,4 @@
 - Room 22 °C (S18.3); about 23 °C from the idle sensors on Nov 18.
 
 **Raw data:** [angstrom_raw_s18_3_zero_100_20261116_110514.csv](../../../data/module_08/angstrom_raw_s18_3_zero_100_20261116_110514.csv) (zero-centered), [angstrom_raw_s18_4_positive_100_20261118_101610.csv](../../../data/module_08/angstrom_raw_s18_4_positive_100_20261118_101610.csv) (positive-only)
-**Figure:** [s18_4_experiment.png](../../../docs/figures/module_08/s18_4_experiment.png)
+**Figure:** [s18_4_experiment.png](../../figures/module_08/s18_4_experiment.png)

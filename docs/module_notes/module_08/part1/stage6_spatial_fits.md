@@ -23,7 +23,7 @@
 
 ## Part A — spatial fits per period
 
-Code: [stage6_spatial_fits.py](../../../code/module8/stage6_spatial_fits.py); results: [stage6_spatial_fits_results.json](../../../data/module_08/stage6_spatial_fits_results.json).
+Code: [stage6_spatial_fits.py](../../../../code/module8/stage6_spatial_fits.py); results: [stage6_spatial_fits_results.json](../../../../data/module_08/stage6_spatial_fits_results.json).
 
 | Period (s) | Sensors used | q (m⁻¹) | q′ (m⁻¹) | κ (10⁻⁵ m²/s) | ν (10⁻³ s⁻¹) | √(q²−q′²) (m⁻¹) | mL (mean) | m from mean (m⁻¹) |
 |---|---|---|---|---|---|---|---|---|
@@ -36,16 +36,16 @@ Code: [stage6_spatial_fits.py](../../../code/module8/stage6_spatial_fits.py); re
 - Uncertainties: slope standard error from the residuals, combined by Monte Carlo with ±0.5 mm positions; mean fit also over T∞ (±0.25 °C) and L (±2 mm).
 - **Module 7 comparison:** m from the mean profile, 4.8–5.1 m⁻¹, agrees with Module 7's full-length fit, 4.4 ± 1.2 m⁻¹. m from the oscillation, √(q² − q′²) = 5.7–7.3 m⁻¹, is higher.
 - **Finite-tip check** (|H_fin/H_semi| − 1 and arg, tolerance 5 % / 0.05 rad): T1–T3 always pass. T6 fails from 200 s on (phase −0.06 to −0.17 rad); T4 fails at 500 s (−0.05 rad). Failing sensors are excluded from the q, q′ fits (open symbols); the limit of the semi-infinite interpretation moves toward the base as the period grows.
-- **Transverse Biot:** Bi⊥ = hd/(4k) = 1.9 × 10⁻⁴ ≪ 0.1 ([A4](../../assessments/a4_finite_length_biot.md)), so each cross section has one temperature: the 1-D model is supported.
+- **Transverse Biot:** Bi⊥ = hd/(4k) = 1.9 × 10⁻⁴ ≪ 0.1 ([A4](../../../assessments/a4_finite_length_biot.md)), so each cross section has one temperature: the 1-D model is supported.
 - **Residuals:** ln B ≤ 0.011, phase ≤ 0.054 rad (largest at 100 s); the mean profile has a repeatable −0.12 to −0.16 °C residual at T3 at every period, consistent with a small T3 offset.
 
 **Fig. A** — amplitude (log), phase lag and mean excess vs x, all periods:
 
-![spatial fits](../../figures/module_08/stage6_spatial_fits.png)
+![spatial fits](../../../figures/module_08/stage6_spatial_fits.png)
 
 ## Part B — characteristic lengths
 
-Code: [stage6_characteristic_lengths.py](../../../code/module8/stage6_characteristic_lengths.py).
+Code: [stage6_characteristic_lengths.py](../../../../code/module8/stage6_characteristic_lengths.py).
 
 - **κ across periods:** weighted mean 6.96 ± 0.05 (χ² = 19.6, 4 dof). **100 s departs most, +3.5σ**, beyond its uncertainty. Without it, 200–500 s agree (χ² = 4.7, 3 dof).
 - **ν across periods:** 2.55 ± 0.13 (χ² = 3.5); 100 s is +1.4σ, within uncertainty.
@@ -55,11 +55,11 @@ Code: [stage6_characteristic_lengths.py](../../../code/module8/stage6_characteri
 
 **Fig. B** — characteristic lengths vs period:
 
-![characteristic lengths](../../figures/module_08/stage6_characteristic_lengths.png)
+![characteristic lengths](../../../figures/module_08/stage6_characteristic_lengths.png)
 
 ## Part C — temperature histories at 300 s (steps 3–4)
 
-Code: [stage6_temperature_histories.py](../../../code/module8/stage6_temperature_histories.py). Run: [300 s production](../../../data/module_08/angstrom_raw_stage5_production_300_20261130_132906.csv), cycles 5–9 (t = 1200–2700 s), settled. Theory: T(x,t) = T∞ + (a₀ − T∞) cosh[(L − x)/ℓ_mean]/cosh(L/ℓ_mean) + B₀|H(x)| cos(ωt + φ₀ + arg H), H = cosh[s(L − x)]/cosh(sL), with ℓ_mean = 165 mm, ℓ_amp = 76 mm, ℓ_phase = 86 mm from the reference pair and a₀, B₀, φ₀ from measured T1.
+Code: [stage6_temperature_histories.py](../../../../code/module8/stage6_temperature_histories.py). Run: [300 s production](../../../../data/module_08/angstrom_raw_stage5_production_300_20261130_132906.csv), cycles 5–9 (t = 1200–2700 s), settled. Theory: T(x,t) = T∞ + (a₀ − T∞) cosh[(L − x)/ℓ_mean]/cosh(L/ℓ_mean) + B₀|H(x)| cos(ωt + φ₀ + arg H), H = cosh[s(L − x)]/cosh(sL), with ℓ_mean = 165 mm, ℓ_amp = 76 mm, ℓ_phase = 86 mm from the reference pair and a₀, B₀, φ₀ from measured T1.
 
 | Sensor | x (mm) | Mean theory / meas. (°C) | Amplitude theory / meas. (°C) | Lag behind T1 theory / meas. (rad) | Time lag theory / meas. (s) |
 |---|---|---|---|---|---|
@@ -77,11 +77,11 @@ Code: [stage6_temperature_histories.py](../../../code/module8/stage6_temperature
 
 **Fig. C** — theory only (top) and measured over theory (bottom):
 
-![temperature histories](../../figures/module_08/stage6_temperature_histories_300s.png)
+![temperature histories](../../../figures/module_08/stage6_temperature_histories_300s.png)
 
 ## Part D — numerical TEC–rod model (step 5)
 
-Model: Python port of the course six-sensor simulator ([coupled_tec_rod_model.py](../../../code/module8/coupled_tec_rod_model.py)): aluminium (k 167, ρ 2700, c 896), d = 12.7 mm, rod 300 mm, h = 10 W/m²K, sensors at our positions (16.78 mm + x from the TEC end), PI on the simulator's rod-end sensor with our gains converted to % duty (9.80 %/°C, 0.196 %/(°C·s)), T_set = 40 + 16 sin ωt, 20 cycles. Aligned with the experiment by the requested-setpoint phase.
+Model: Python port of the course six-sensor simulator ([coupled_tec_rod_model.py](../../../../code/module8/coupled_tec_rod_model.py)): aluminium (k 167, ρ 2700, c 896), d = 12.7 mm, rod 300 mm, h = 10 W/m²K, sensors at our positions (16.78 mm + x from the TEC end), PI on the simulator's rod-end sensor with our gains converted to % duty (9.80 %/°C, 0.196 %/(°C·s)), T_set = 40 + 16 sin ωt, 20 cycles. Aligned with the experiment by the requested-setpoint phase.
 
 | Sensor | Mean sim / meas. (°C) | Amplitude sim / meas. (°C) | Lag behind setpoint sim / meas. (rad) |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Model: Python port of the course six-sensor simulator ([coupled_tec_rod_model.py
 
 **Fig. D** — T1, T3, T6: measured, analytical and numerical, aligned by setpoint phase:
 
-![experiment theory simulation](../../figures/module_08/stage6_experiment_theory_simulation_300s.png)
+![experiment theory simulation](../../../figures/module_08/stage6_experiment_theory_simulation_300s.png)
 
 ## Conclusion (stop rule)
 

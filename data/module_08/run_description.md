@@ -25,7 +25,7 @@ Every raw file below is the unmodified log written by the GUI (opened with `'x'`
 | 400 | [angstrom_raw_stage5_production_400_20261130_142849.csv](angstrom_raw_stage5_production_400_20261130_142849.csv) | `cb41a90c5185d4a9670a6313d29eb03b18bba0b33132e102d33cd47197e2b83d` | `f773f97da3737e2d6ef6674a271be1a60c0ca3c3a2b651eff787d396e90aff28` | 14:28:55 → 15:20:37 | 2 s heartbeat TIMEOUT (output zeroed by firmware) | 3–7 (800–2800 s), chosen by hand |
 | 500 | [angstrom_raw_stage5_production_500_20261130_153414.csv](angstrom_raw_stage5_production_500_20261130_153414.csv) | `6fce6062efb0bcc52e71c2244c6bc2233be6a65ca09ce2a256cca33ea13c9072` | `0fb9f123d20f9062fa797cc57f35ed8bcf4eda5e5e50c8bb73bb7f499c7edd23` | 15:34:20 → 17:04:01 | operator STOP | 4–8 (1500–4000 s) |
 
-Retained intervals are selected by [stage5_production.py](../../code/module8/stage5_production.py) (settling rule from S18.9–S18.10). Unused attempts (S18.10 attempts 1–2, 400 s rerun) are kept in this folder with their logs; see [stage5_production.md](../../docs/module_notes/module_08/stage5_production.md).
+Retained intervals are selected by [stage5_production.py](../../code/module8/stage5_production.py) (settling rule from S18.9–S18.10). Unused attempts (S18.10 attempts 1–2, 400 s rerun) are kept in this folder with their logs; see [stage5_production.md](../../docs/module_notes/module_08/part1/stage5_production.md).
 
 ## Stationary run (Module 7, used for the stationary m² comparison)
 

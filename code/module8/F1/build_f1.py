@@ -165,7 +165,7 @@ def prepare_report(commit):
       'by 20–30 %, to h ≈ 12–16 W/(m²·K): the semi-infinite assumption biases h high. (4) The wave samples mostly the '
       'first ≈ 100 mm next to the warm TEC and heat sink, where side losses are likely larger than average. Smaller '
       'effects (sensor-position scale, a 0.15 °C T3 offset, T∞ ± 0.5 °C, settling window, ρc) are each ≤ 3.5 % and are '
-      f'quantified in {link("docs/module_notes/module_08/lab10_stage3_systematics.md")}.')
+      f'quantified in {link("docs/module_notes/module_08/part2/lab10_stage3_systematics.md")}.')
     figure(FIG/'lab10_residuals_300s.png',
            'Figure 4 — Measured minus modelled temperature at the five rod sensors, 300 s (t = 1200–2700 s). Top: the '
            'downstream offset (+0.6 to +1.5 °C) is the mean-profile mismatch. Bottom: with means removed, 0.09–0.18 °C '

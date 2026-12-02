@@ -23,8 +23,8 @@
 
 ## Run
 
-- [angstrom_raw_s18_9_pilot_100_20261130_101535.csv](../../../data/module_08/angstrom_raw_s18_9_pilot_100_20261130_101535.csv) (+ `.events.txt`). PI, K_p 25 PWM/°C, K_i 0.5 PWM/(°C·s), r 2.83, T_set = 40 + 16 sin(2πt/100 s), Hold on. Started 10:15:41, stopped by the operator at 11:38:47 (83.1 min, 49 complete cycles).
-- Room before the run: all six sensors 23.0–23.5 °C (idle record, [angstrom_raw_s18_9_pilot_100_20261130_101150.csv](../../../data/module_08/angstrom_raw_s18_9_pilot_100_20261130_101150.csv); first launch, never started).
+- [angstrom_raw_s18_9_pilot_100_20261130_101535.csv](../../../../data/module_08/angstrom_raw_s18_9_pilot_100_20261130_101535.csv) (+ `.events.txt`). PI, K_p 25 PWM/°C, K_i 0.5 PWM/(°C·s), r 2.83, T_set = 40 + 16 sin(2πt/100 s), Hold on. Started 10:15:41, stopped by the operator at 11:38:47 (83.1 min, 49 complete cycles).
+- Room before the run: all six sensors 23.0–23.5 °C (idle record, [angstrom_raw_s18_9_pilot_100_20261130_101150.csv](../../../../data/module_08/angstrom_raw_s18_9_pilot_100_20261130_101150.csv); first launch, never started).
 - Safety: peak TEC 55.5 °C (< 60), peak rod base T1 43.6 °C (< 56). PWM hit ±255 for 15 samples, all in start-up; none in the retained cycles.
 
 ## Settling test
@@ -55,7 +55,7 @@
 
 **Fig. 1** — whole run with the retained window, cycle-to-cycle test, residuals of the retained fit:
 
-![S18.9 pilot](../../figures/module_08/s18_9_pilot_100s.png)
+![S18.9 pilot](../../../figures/module_08/s18_9_pilot_100s.png)
 
 **Drift check:** the rod is still warming in the retained window: +0.005 (TEC) to +0.10 °C/min (T6), growing with distance. The latest qualifying window (cycles 45–49, 73–82 min) is flatter (−0.016 to +0.004 °C/min). Amplitudes there agree within 1 % for T1–T2 but are 5–10 % smaller for T3–T4 (T3 0.645 vs 0.682, T4 0.218 vs 0.242 °C). So the earlier window, chosen by the looser rule, slightly overstates the far-sensor amplitudes; the fit's linear drift term absorbs only a straight-line warm-up.
 
@@ -76,7 +76,7 @@
 
 **Fig. 2** — data and fitted sinusoid for every sensor; amplitude vs position (log); unwrapped phase vs position:
 
-![S18.9 fits](../../figures/module_08/s18_9_pilot_100s_fits.png)
+![S18.9 fits](../../../figures/module_08/s18_9_pilot_100s_fits.png)
 
 ## Optimize the waveform (decision rules)
 
@@ -85,4 +85,4 @@
 - **Phase rule (0.5–2 rad from T1):** T2 1.02 rad, T3 2.07 rad, T4 3.07 rad, T6 3.98 rad. Within or at the edge of the target up to T3.
 - **Conclusion:** at 100 s the decay length is short (≈ 47 mm), so the far sensors get small. The page's rule is to try a **longer period** next, not a shorter one, which is exactly S18.10 (200 s). Sensor positions stay unchanged (team decision). T_a and T_b stay at 40 and 16 °C.
 
-Code: [s18_9_pilot_analysis.py](../../../code/module8/s18_9_pilot_analysis.py), [settling.py](../../../code/module8/settling.py)
+Code: [s18_9_pilot_analysis.py](../../../../code/module8/s18_9_pilot_analysis.py), [settling.py](../../../../code/module8/settling.py)
