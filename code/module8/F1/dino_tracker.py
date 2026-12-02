@@ -1,4 +1,4 @@
-"""Turn the 1-5 story tracker (top right of slides 2-10) into a dinosaur growing up.
+"""Turn the 1-5 story tracker (top right of slides 2-9) into a dinosaur growing up.
 
     /opt/anaconda3/envs/phys39a/bin/python code/module8/F1/dino_tracker.py [deck.pptx] [--out new.pptx]
 

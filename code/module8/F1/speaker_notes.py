@@ -118,33 +118,23 @@ The slice: in-arrow, out-arrow, side-loss arrows. Then the boxed equation.
 - Is the phase unwrapping ambiguous? No. Neighbouring sensors differ by at most 1.06 rad, well under π.
 """,
     # 8 k and h
-    """# MUHAMMAD · 1:00 · Part 4 · The payoff
+    """# MUHAMMAD · 1:20 · Part 4 · The payoff, and k checks out
 - Follow the arrows: from q, q′ and the drive frequency ω we get κ = ω/(2qq′) and ν = κ(q² − q′²).
 - Multiply by the aluminium's density and specific heat: k = κρc, and h = νρc·d/4 (d/4 is the area-to-perimeter ratio).
-- Table: k is 159 to 168 at every period from 200 to 500 s. The 100 s run is higher; the next slide explains why.
 - Combining 200 to 500 s: k = 166 ± 6 W/(m·K) and h = 19.3 ± 1.5 W/(m²·K). The uncertainties come from Monte Carlo over q, q′, ρ, c and d.
+- k passes the checks: it sits inside the accepted 6061-T6 range of 150 to 170 (bottom right), we tuned nothing to get there, and the table shows the same k at every period from 200 to 500 s (159 to 168).
+- One more check: driven only by the measured T1, the model predicts the downstream swings within 1 to 13 % and the timing within 0.03 rad.
+- The 100 s row is the outlier (179): its wave dies out within 47 mm, so half a millimetre of sensor-position error matters most there. That's why it's left out.
 
 # BRIDGE
-"Are these believable? We check k and h separately, and the answers are different."
+"So k is solid. h is a different story."
 
 # IF ASKED
 - Where do ρ and c come from? Handbook values for 6061-T6 (MatWeb), with 1 % and 2 % uncertainty.
-""",
-    # 9 k credible
-    """# MUHAMMAD · 0:55 · Part 5 · k passes every check
-- 166 ± 6 sits right inside the accepted 6061-T6 range of 150 to 170, and we didn't tune anything to get there.
-- It's the same at every period from 200 to 500 s.
-- Strongest test (plot): give the model only the measured T1, and it predicts T3 and T6. The dashed lines sit on the data: sizes within 1 to 13 %, timing within 0.03 rad.
-- The 1-D assumption holds. The 100 s run is the one outlier: its wave dies out within 47 mm, so half a millimetre of sensor-position error matters most there.
-
-# BRIDGE
-"h is a different story."
-
-# IF ASKED
 - Why is k robust? κ depends on the product qq′, which barely changes when the tip bends the slopes a little.
 """,
-    # 10 h limited
-    """# MUHAMMAD · 0:55 · Part 5 · The limitation, and why
+    # 9 h limited
+    """# MUHAMMAD · 1:05 · Part 5 · The limitation, and why
 - The bars: still air plus radiation should give about 6.5 to 11. The steady temperature profile gives 12.8. Our wave value, 19.3, is too high.
 - Why (right side): ν uses q² − q′², a small difference of two big numbers, so a few percent of tip effect in the slopes moves h by 20 to 30 %.
 - When we refit the wave with the finite-rod model, h drops to 12 to 16 and k barely moves.
@@ -154,11 +144,11 @@ The slice: in-arrow, out-arrow, side-loss arrows. Then the boxed equation.
 # BRIDGE
 "So what did we learn, and what would we do next?"
 """,
-    # 11 Conclusion
-    """# MUHAMMAD · 0:25 · Back to the question
+    # 10 Conclusion
+    """# MUHAMMAD · 0:40 · Back to the question
 - How fast heat spreads: k = 166 ± 6 W/(m·K). Credible, and inside the 6061-T6 range.
 - How much leaks out: h is clearly there, but 19.3 is an upper estimate; the finite-rod fit says 12 to 16.
-- Next: use the finite-rod model as the main fit, take one steady run with room temperature measured right beside the rod, and fix the 0.2 °C jumps shared by all channels.
+- Next steps (said, not on the slide): use the finite-rod model as the main fit, take one steady run with room temperature measured right beside the rod, and fix the 0.2 °C jumps shared by all channels.
 - "Thank you, we're happy to take questions." Stop at 10:00.
 """,
 ]
