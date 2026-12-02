@@ -241,7 +241,7 @@ pres.addSection({ title: "1 Experiment" });
 // ---------- 3. control ----------
 {
 	const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "1 Experiment" });
-	s.addText("PI feedback makes the TEC track 40 ± 16 °C; driving it without feedback cannot", { placeholder: "title" });
+	s.addText("PI feedback makes the TEC track 40 ± 16 °C; feedforward alone (open loop) cannot", { placeholder: "title" });
 	tracker(s, 1);
 	s.addImage({ path: FIG("tracking_100s.png"), x: 0.55, y: 1.5, w: 12.2, h: 3.3,
 		altText: "TEC temperature vs requested setpoint at 100 s for feedforward only, P only and PI control" });
