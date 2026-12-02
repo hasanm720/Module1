@@ -2,7 +2,7 @@
 
     /opt/anaconda3/envs/phys39a/bin/python code/module8/F1/slides_figures.py
 
-Same data and numbers as the write-up (frozen commit 82fafd4): the S18.7/S18.8 tracking runs, the 300 s production
+Same data and numbers as the write-up (frozen commit 8b6774e): the S18.7/S18.8 tracking runs, the 300 s production
 run, data/module_08/stage6_spatial_fits_results.json and the final kappa, nu of lab10_parameter_table.py.
 Writes docs/figures/module_08/slides/*.png.
 """

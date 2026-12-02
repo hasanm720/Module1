@@ -3,7 +3,7 @@
     /opt/anaconda3/envs/phys39a/bin/python code/module8/F1/build_parameter_sheet.py
 
 Writes docs/assessments/F1_Chen_Hasan_parameter_sheet.md and .pdf. Numbers are the same as the slides and the
-write-up (lab-10 Stage 1 parameter table, frozen commit 82fafd4). No hardware I/O.
+write-up (lab-10 Stage 1 parameter table, frozen commit 8b6774e). No hardware I/O.
 """
 from pathlib import Path
 import re
@@ -15,7 +15,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT/'docs/assessments/F1_Chen_Hasan_parameter_sheet'
 TITLE = 'Parameter sheet: heat flow in an aluminium rod from a temperature wave'
-BYLINE = 'Kyle Chen · Muhammad Hasan · PHYS 39a Module 8 (F1) · companion to the slides · data and code at commit 82fafd4'
+BYLINE = 'Kyle Chen · Muhammad Hasan · PHYS 39a Module 8 (F1) · companion to the slides · data and code at commit 8b6774e'
 
 BIG_PICTURE = [
     ('Question', 'How easily does heat flow along a 6061-T6 aluminium rod (conductivity <b>k</b>), and how fast '
