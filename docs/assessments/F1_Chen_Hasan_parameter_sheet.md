@@ -1,6 +1,6 @@
 # Parameter sheet: heat flow in an aluminium rod from a temperature wave
 
-*Kyle Chen · Muhammad Hasan · PHYS 39a Module 8 (F1) · companion to the slides · data and code at commit 82fafd4*
+*Kyle Chen · Muhammad Hasan · PHYS 39a Module 8 (F1) · companion to the slides · data and code at commit 8b6774e*
 
 ## The big picture
 
