@@ -86,7 +86,7 @@ The matched comparison uses the settled 300 s production run, cycles 5–9 (1200
 
 ![Integrated temperature histories](../figures/module_08/stage6_experiment_theory_simulation_300s.png)
 
-*Figure 4. Matched 300 s production run (cycles 5–9, t = 1200–2700 s): measured T1, T3 and T6, analytical prediction using measured T1 as the rod boundary, and the independent numerical TEC–rod model. Original integrated Stage 6 figure: [`stage6_experiment_theory_simulation_300s.png`](https://github.com/hasanm720/Module1/blob/mainv2/docs/figures/module_08/stage6_experiment_theory_simulation_300s.png).*
+*Figure 4. Matched 300 s production run (cycles 5–9, t = 1200–2700 s): measured T1, T3 and T6, analytical prediction using measured T1 as the rod boundary, and the independent numerical TEC–rod model. The original integrated figure is [`stage6_experiment_theory_simulation_300s.png`](https://github.com/hasanm720/Module1/blob/mainv2/docs/figures/module_08/stage6_experiment_theory_simulation_300s.png).*
 
 **Agreement — downstream heat transport.** Starting from measured T1, theory reproduces downstream decay and delay: at T3 the predicted/measured amplitudes are 2.30/2.35 °C and phases are 1.166/1.164 rad. Across retained downstream sensors, amplitudes agree within 1–13% and phases within 0.03 rad. Relative to its own rod base, the numerical model also matches transport ratios: T6/T1 amplitude ratio is 0.077 simulated versus 0.078 measured, and T1-to-T6 phase difference is 2.49 versus 2.48 rad.
 
